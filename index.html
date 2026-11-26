@@ -563,28 +563,20 @@
         <h2 id="research-title">Research</h2>
 
         <article class="project" aria-labelledby="erc-title">
-          <h3 id="erc-title"><a href="https://github.com/Ablation-Lab/evolving-review-councils">Evolving Review Councils</a></h3>
-          <p>When an AI agent reviews code, it usually works alone. This project asks whether a council of AI reviewers catches more problems than one reviewer at the same cost, and whether councils can evolve to get better over generations. Repeating the runs at different council sizes, on tasks of different complexity, shows where one more reviewer stops paying for itself.</p>
-
-          <figure class="stat">
-            <p class="stat-number">97</p>
-            <figcaption>
-              <span class="stat-text">problems that had passed the builders&rsquo; own tests, found by fresh reviewers in the WinScope pilot.</span>
-              <span class="stat-note">An informal pilot on one app: 11 rounds, 5&nbsp;of them review rounds.</span>
-            </figcaption>
-          </figure>
-
-          <p class="status"><span class="status-label">Status</span> Planning stage. The pilot is done; the formal experiment, a council calculator, the write-up and the raw run logs will be added to the repo as they&rsquo;re produced.</p>
-
+          <h3 id="erc-title">Evolving Review Councils</h3>
+          <p>When an AI agent reviews code, it usually works alone. This project asks two questions. Can a small council of AI reviewers, each with its own role, find more real problems than one reviewer at the same cost? And can a council&rsquo;s design be evolved, so that it gets better over time and stays better on work it hasn&rsquo;t seen before?</p>
+          <p>The councils review real software with real, known bugs. Each reviewer works on its own. A judge weighs their findings, and a separate appeal step re-checks the ones the judge threw out, so one wrong call doesn&rsquo;t silently drop a real problem. Every setup is compared with a single reviewer at the same cost. The plan is written down and time-stamped with an independent registry before the formal runs start. It&rsquo;s kept private until the paper, and any later change to it is recorded as a deviation.</p>
+          <p class="status"><span class="status-label">Status</span> In progress. An informal pilot is done, and the formal plan is being finished. The research is private for now and will be made public with the paper, including the plan, the method and the results.</p>
+          <p>Some tools that grew out of this work are already public. They let anyone run a review council in Claude Code and compare council types on their own work. They&rsquo;re tools, not results.</p>
           <ul class="links">
-            <li><a href="https://github.com/Ablation-Lab/evolving-review-councils/blob/main/core-method/experiment-plan.md">Read the experiment plan</a></li>
-            <li><a href="https://github.com/Ablation-Lab/council-video">Explainer video source</a></li>
+            <li><a href="https://github.com/Ablation-Lab/council-dial-lite">Council Dial Lite</a></li>
+            <li><a href="https://github.com/Ablation-Lab/council-dial">Council Dial</a></li>
           </ul>
         </article>
 
         <article class="project" aria-labelledby="hitl-title">
           <h3 id="hitl-title"><a href="https://github.com/Ablation-Lab/human-in-the-loop">Human in the Loop</a></h3>
-          <p>When AI agents can talk to each other directly, what does keeping a human in the middle actually buy you? The plan, with the hypotheses, the setups to compare and how results are measured, is published in the repo.</p>
+          <p>When AI agents can talk to each other directly, what does keeping a human in the middle actually buy you? The plan, with the hypotheses, the setups to compare and how results are measured, is published in the repo. Field notes from the Evolving Review Councils project are held privately until the paper.</p>
           <p class="status"><span class="status-label">Status</span> Planning. Nothing has been tested yet.</p>
         </article>
 
