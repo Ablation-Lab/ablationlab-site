@@ -1,696 +1,355 @@
-<!doctype html>
+<!DOCTYPE html>
 <html lang="en-GB">
 <head>
-  <meta charset="utf-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>Ablation Lab: AI agent research and Claude plugins</title>
-  <meta name="description" content="Independent research into how AI agents work, review, evolve and communicate with each other, plus the tools built along the way.">
-  <meta name="theme-color" content="#0B0D10">
-  <meta name="color-scheme" content="dark">
-  <link rel="canonical" href="https://ablationlab.org/">
-  <meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1">
-
-  <link rel="icon" href="/favicon.ico" sizes="32x32">
-  <link rel="icon" href="/assets/logo.svg" type="image/svg+xml">
-  <link rel="apple-touch-icon" href="/assets/apple-touch-icon.png">
-  <link rel="manifest" href="/site.webmanifest">
-
-  <meta property="og:type" content="website">
-  <meta property="og:site_name" content="Ablation Lab">
-  <meta property="og:title" content="Ablation Lab: AI agent research and Claude plugins">
-  <meta property="og:description" content="Independent research into how AI agents work, review, evolve and communicate with each other, plus the tools built along the way.">
-  <meta property="og:url" content="https://ablationlab.org/">
-  <meta property="og:image" content="https://ablationlab.org/assets/og-image.png">
-  <meta property="og:image:width" content="1200">
-  <meta property="og:image:height" content="630">
-  <meta property="og:image:alt" content="A beaker holding a small network of amber nodes, beside the words Ablation Lab: Independent research into how AI agents work, review, evolve and communicate with each other, plus the tools built along the way.">
-  <meta property="og:locale" content="en_GB">
-  <meta name="twitter:card" content="summary_large_image">
-  <meta name="twitter:title" content="Ablation Lab: AI agent research and Claude plugins">
-  <meta name="twitter:description" content="Independent research into how AI agents work, review, evolve and communicate with each other, plus the tools built along the way.">
-  <meta name="twitter:image" content="https://ablationlab.org/assets/og-image.png">
-  <meta name="twitter:image:alt" content="A beaker holding a small network of amber nodes, beside the words Ablation Lab: Independent research into how AI agents work, review, evolve and communicate with each other, plus the tools built along the way.">
-
-  <script type="application/ld+json">
-  {
-    "@context": "https://schema.org",
-    "@graph": [
-      {
-        "@type": "Organization",
-        "@id": "https://ablationlab.org/#organization",
-        "name": "Ablation Lab",
-        "url": "https://ablationlab.org/",
-        "logo": {
-          "@type": "ImageObject",
-          "url": "https://ablationlab.org/assets/logo-800.png",
-          "width": 800,
-          "height": 800
-        },
-        "description": "Independent research into how AI agents work, review, evolve and communicate with each other, plus the tools built along the way.",
-        "sameAs": [
-          "https://www.youtube.com/@AblationLab",
-          "https://github.com/Ablation-Lab"
-        ]
-      },
-      {
-        "@type": "WebSite",
-        "@id": "https://ablationlab.org/#website",
-        "name": "Ablation Lab",
-        "url": "https://ablationlab.org/",
-        "inLanguage": "en-GB",
-        "publisher": { "@id": "https://ablationlab.org/#organization" }
-      }
-    ]
-  }
-  </script>
-
-  <link rel="preload" href="/assets/fonts/inter-latin.woff2" as="font" type="font/woff2" crossorigin>
-  <link rel="preload" href="/assets/fonts/jetbrains-mono-latin-400.woff2" as="font" type="font/woff2" crossorigin>
-  <!-- Styles are inline so the page renders without waiting on a second request. -->
-  <style>
-    /* Colours and type match the explainer video. */
-
-    @font-face {
-      font-family: "Inter";
-      font-style: normal;
-      font-weight: 400 700;
-      font-display: swap;
-      src: url("/assets/fonts/inter-latin.woff2") format("woff2");
-    }
-
-    @font-face {
-      font-family: "JetBrains Mono";
-      font-style: normal;
-      font-weight: 400;
-      font-display: swap;
-      src: url("/assets/fonts/jetbrains-mono-latin-400.woff2") format("woff2");
-    }
-
-    :root {
-      --bg: #0B0D10;
-      --panel: #12151A;
-      --text: #E6E8EB;
-      --muted: #8A9099;
-      --line: #2A2F36;
-      --faint: #1B1F25;
-      --accent: #F2A541;
-      --accent-soft: rgba(242, 165, 65, 0.14);
-
-      --sans: "Inter", system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
-      --mono: "JetBrains Mono", ui-monospace, "Cascadia Mono", Consolas, monospace;
-
-      --gutter: clamp(16px, 5vw, 48px);
-      color-scheme: dark;
-    }
-
-    *,
-    *::before,
-    *::after {
-      box-sizing: border-box;
-    }
-
-    html {
-      -webkit-text-size-adjust: 100%;
-      text-size-adjust: 100%;
-    }
-
-    body {
-      margin: 0;
-      background: var(--bg);
-      color: var(--text);
-      font-family: var(--sans);
-      font-size: 1.0625rem;
-      line-height: 1.6;
-      -webkit-font-smoothing: antialiased;
-      -moz-osx-font-smoothing: grayscale;
-    }
-
-    .wrap {
-      max-width: 44rem;
-      margin: 0 auto;
-      padding: 0 var(--gutter);
-    }
-
-    a {
-      color: var(--accent);
-      text-decoration: underline;
-      text-decoration-thickness: 1px;
-      text-underline-offset: 0.2em;
-    }
-
-    a:hover {
-      text-decoration-thickness: 2px;
-    }
-
-    a:focus-visible {
-      outline: 2px solid var(--accent);
-      outline-offset: 3px;
-      border-radius: 2px;
-    }
-
-    .skip {
-      position: absolute;
-      left: var(--gutter);
-      top: -100px;
-      padding: 0.5rem 0.875rem;
-      background: var(--panel);
-      border: 1px solid var(--line);
-      border-radius: 6px;
-      z-index: 1;
-    }
-
-    .skip:focus {
-      top: 1rem;
-    }
-
-    /* Hero */
-
-    .hero {
-      padding: clamp(4rem, 14vw, 8rem) 0 clamp(3rem, 9vw, 5rem);
-      border-bottom: 1px solid var(--line);
-    }
-
-    .hero-logo {
-      display: block;
-      width: clamp(88px, 22vw, 120px);
-      height: auto;
-      margin: 0 0 1.75rem -0.75rem;
-    }
-
-    h1,
-    h2 {
-      font-weight: 600;
-      letter-spacing: -0.01em;
-      line-height: 1.15;
-      margin: 0;
-    }
-
-    h1 {
-      font-size: clamp(2.5rem, 9vw, 4rem);
-    }
-
-    .tagline {
-      margin: 1rem 0 0;
-      font-size: clamp(1.125rem, 3.6vw, 1.375rem);
-      line-height: 1.45;
-      color: var(--muted);
-      max-width: 36rem;
-    }
-
-    /* Sections */
-
-    .section {
-      padding: clamp(3rem, 9vw, 4.5rem) 0;
-      border-bottom: 1px solid var(--line);
-    }
-
-    .eyebrow {
-      margin: 0 0 0.75rem;
-      font-family: var(--mono);
-      font-size: 0.8125rem;
-      letter-spacing: 0.1em;
-      text-transform: uppercase;
-      color: var(--muted);
-    }
-
-    .accent {
-      color: var(--accent);
-    }
-
-    .sep {
-      margin: 0 0.6em;
-      color: var(--line);
-    }
-
-    h2 {
-      font-size: clamp(1.75rem, 6vw, 2.25rem);
-      margin-bottom: 1.25rem;
-    }
-
-    .section p {
-      margin: 0 0 1rem;
-    }
-
-    .section h2 + p,
-    .section p + p {
-      max-width: 40rem;
-    }
-
-    /* Pilot headline */
-
-    .stat {
-      display: flex;
-      align-items: center;
-      gap: 1.25rem;
-      margin: 2rem 0;
-      padding: 1.25rem 1.5rem;
-      background: var(--panel);
-      border: 1px solid var(--line);
-      border-radius: 8px;
-    }
-
-    .section .stat-number {
-      margin: 0;
-      font-size: clamp(3.5rem, 14vw, 5rem);
-      font-weight: 600;
-      line-height: 1;
-      color: var(--accent);
-      font-variant-numeric: tabular-nums;
-    }
-
-    .stat figcaption {
-      display: flex;
-      flex-direction: column;
-      gap: 0.375rem;
-    }
-
-    .stat-text {
-      font-size: 1.125rem;
-      font-weight: 500;
-      line-height: 1.4;
-    }
-
-    .stat-note {
-      font-size: 0.875rem;
-      line-height: 1.45;
-      color: var(--muted);
-    }
-
-    @media (max-width: 30rem) {
-      .stat {
-        flex-direction: column;
-        align-items: flex-start;
-        gap: 0.75rem;
-      }
-    }
-
-    /* Link lists */
-
-    .links {
-      list-style: none;
-      margin: 1.5rem 0 0;
-      padding: 0;
-      display: flex;
-      flex-wrap: wrap;
-      gap: 0.75rem;
-    }
-
-    .links a {
-      display: inline-block;
-      padding: 0.625rem 1rem;
-      border: 1px solid var(--line);
-      border-radius: 6px;
-      background: var(--panel);
-      text-decoration: none;
-      font-weight: 500;
-    }
-
-    .links a::after {
-      content: "\00a0\2192";
-      content: "\00a0\2192" / "";
-    }
-
-    .links a:hover {
-      border-color: var(--accent);
-      background: var(--accent-soft);
-    }
-
-    /* Intro and contents */
-
-    .toc ul {
-      list-style: none;
-      margin: 2rem 0 0;
-      padding: 0;
-      display: flex;
-      flex-wrap: wrap;
-      gap: 0.25rem 1.25rem;
-      font-family: var(--mono);
-      font-size: 0.8125rem;
-      letter-spacing: 0.06em;
-      text-transform: uppercase;
-    }
-
-    .toc a {
-      display: inline-block;
-      padding: 0.625rem 0;
-    }
-
-    /* Projects, cards and commands */
-
-    h3 {
-      font-size: 1.25rem;
-      font-weight: 600;
-      letter-spacing: -0.005em;
-      line-height: 1.3;
-      margin: 0 0 0.5rem;
-    }
-
-    h3 a {
-      text-decoration: none;
-    }
-
-    h3 a:hover {
-      text-decoration: underline;
-    }
-
-    .project + .project {
-      margin-top: 2.5rem;
-      padding-top: 2.5rem;
-      border-top: 1px solid var(--faint);
-    }
-
-    .status {
-      font-size: 0.9375rem;
-      color: var(--muted);
-    }
-
-    .status-label {
-      margin-right: 0.5em;
-      font-family: var(--mono);
-      font-size: 0.75rem;
-      letter-spacing: 0.1em;
-      text-transform: uppercase;
-      color: var(--accent);
-    }
-
-    .also {
-      margin-top: 2.5rem;
-      padding-top: 1.5rem;
-      border-top: 1px solid var(--faint);
-      font-size: 0.9375rem;
-      color: var(--muted);
-    }
-
-    .cards {
-      list-style: none;
-      margin: 1.5rem 0 0;
-      padding: 0;
-      display: grid;
-      gap: 1rem;
-    }
-
-    .card {
-      padding: 1.25rem 1.5rem;
-      background: var(--panel);
-      border: 1px solid var(--line);
-      border-radius: 8px;
-    }
-
-    .section .card p {
-      margin: 0;
-    }
-
-    .section .card p + p {
-      margin-top: 0.75rem;
-    }
-
-    .section .card .meta {
-      margin-bottom: 0.75rem;
-      font-size: 0.875rem;
-      color: var(--muted);
-    }
-
-    .dot {
-      margin: 0 0.4em;
-      color: var(--line);
-    }
-
-    code {
-      font-family: var(--mono);
-      font-size: 0.875em;
-    }
-
-    .meta code {
-      color: var(--text);
-    }
-
-    .cmd {
-      margin: 0 0 1.25rem;
-      padding: 0.875rem 1rem;
-      background: var(--panel);
-      border: 1px solid var(--line);
-      border-left: 2px solid var(--accent);
-      border-radius: 6px;
-      /* Wrap long commands instead of scrolling the page sideways on phones. */
-      white-space: pre-wrap;
-      overflow-wrap: anywhere;
-    }
-
-    .cmd code {
-      font-size: 0.9375rem;
-    }
-
-    /* Keeps a command's argument, or one detail on a card, on one line. */
-    .nobr {
-      white-space: nowrap;
-    }
-
-    /* On the narrowest phones the longest card details don't fit, so let them wrap. */
-    @media (max-width: 22.5rem) {
-      .meta .nobr {
-        white-space: normal;
-      }
-    }
-
-    .card-links a {
-      display: inline-block;
-      padding: 0.25rem 0;
-      font-weight: 500;
-    }
-
-    @media (max-width: 30rem) {
-      .card {
-        padding: 1.125rem 1.125rem;
-      }
-    }
-
-    /* Footer */
-
-    .footer {
-      padding: 2.5rem 0 3rem;
-      font-size: 0.9375rem;
-      color: var(--muted);
-    }
-
-    .footer p {
-      margin: 0.25rem 0 0;
-    }
-
-    .footer-links {
-      list-style: none;
-      margin: 0 0 1rem;
-      padding: 0;
-      display: flex;
-      gap: 1.5rem;
-    }
-
-    .footer-links a {
-      display: inline-block;
-      padding: 0.625rem 0;
-    }
-
-    @media (prefers-reduced-motion: no-preference) {
-      .links a {
-        transition: border-color 120ms ease, background-color 120ms ease;
-      }
-    }
-
-    /* Large screens. Everything above is the phone and tablet layout, which these
-       rules leave untouched. Media queries use em, so they follow the browser's
-       default text size rather than the root size set below. */
-
-    @media (min-width: 64em) {
-      .wrap {
-        max-width: 68rem;
-      }
-
-      /* Running text stays at about 70 characters a line, however wide the page. */
-      .tagline,
-      .section p,
-      .section .stat,
-      .section .cmd {
-        max-width: 40rem;
-      }
-
-      .cards {
-        grid-template-columns: repeat(2, minmax(0, 1fr));
-      }
-
-      /* A list with one card keeps it at reading width instead of half the grid. */
-      .cards-single {
-        grid-template-columns: minmax(0, 40rem);
-      }
-    }
-
-    /* Slightly larger text, and with it spacing, on big monitors. */
-    @media (min-width: 100em) {
-      html {
-        font-size: 106.25%;
-      }
-    }
-
-    @media (min-width: 137.5em) {
-      html {
-        font-size: 112.5%;
-      }
-    }
-  </style>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Ablation Lab: apps, Claude skills and AI research</title>
+<meta name="description" content="Apps, Claude skills and AI research from Ablation Lab: Windows and phone apps, Claude Code plugins, and independent research into how AI agents review and work with people.">
+<meta name="theme-color" content="#0B0D10">
+<link rel="canonical" href="https://ablationlab.org/">
+<meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1">
+<link rel="icon" href="/favicon.ico" sizes="32x32">
+<link rel="icon" href="/assets/logo.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="/assets/apple-touch-icon.png">
+<link rel="manifest" href="/site.webmanifest">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Ablation Lab">
+<meta property="og:title" content="Ablation Lab: apps, Claude skills and AI research">
+<meta property="og:description" content="Apps, Claude skills and AI research from Ablation Lab: Windows and phone apps, Claude Code plugins, and independent research into how AI agents review and work with people.">
+<meta property="og:url" content="https://ablationlab.org/">
+<meta property="og:image" content="https://ablationlab.org/assets/og-image.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="A beaker holding a small network of amber nodes, beside the words Ablation Lab.">
+<meta property="og:locale" content="en_GB">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Ablation Lab: apps, Claude skills and AI research">
+<meta name="twitter:description" content="Apps, Claude skills and AI research from Ablation Lab: Windows and phone apps, Claude Code plugins, and independent research into how AI agents review and work with people.">
+<meta name="twitter:image" content="https://ablationlab.org/assets/og-image.png">
+<script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"Organization","@id":"https://ablationlab.org/#organization","name":"Ablation Lab","url":"https://ablationlab.org/","logo":{"@type":"ImageObject","url":"https://ablationlab.org/assets/logo-800.png","width":800,"height":800},"description":"Apps, Claude skills and AI research from Ablation Lab: Windows and phone apps, Claude Code plugins, and independent research into how AI agents review and work with people.","sameAs":["https://www.youtube.com/@AblationLab","https://github.com/Ablation-Lab"]},{"@type":"WebSite","@id":"https://ablationlab.org/#website","name":"Ablation Lab","url":"https://ablationlab.org/","inLanguage":"en-GB","publisher":{"@id":"https://ablationlab.org/#organization"}}]}</script>
+<link rel="preload" href="/assets/fonts/inter-latin.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="/assets/fonts/jetbrains-mono-latin-400.woff2" as="font" type="font/woff2" crossorigin>
+<style>
+/* VOICE: a lab bench at night, confident and a little playful; the work speaks.
+   IDEA: a specimen rack: five apps on a lit turntable, the skills filed in ruled drawers below.
+   PICTURE: the 3D card carousel itself, centre card raised, each with its own drawn emblem.
+   COLOUR and TYPE: Ablation Lab black and amber, teal as the second colour; Inter + JetBrains Mono, self-hosted.
+   LAYOUT: logo and nav, carousel with detail panel, ruled skill columns, footer credit. */
+@font-face{font-family:"Inter";font-style:normal;font-weight:400 700;font-display:swap;src:url("/assets/fonts/inter-latin.woff2") format("woff2")}
+@font-face{font-family:"JetBrains Mono";font-style:normal;font-weight:400 500;font-display:swap;src:url("/assets/fonts/jetbrains-mono-latin-400.woff2") format("woff2")}
+:root{color-scheme:light dark;
+--bg:light-dark(#f3f1ee,#0B0D10);--bg2:light-dark(#e8e5e0,#14161a);--card:light-dark(#ffffff,#17191d);
+--ink:light-dark(#141414,#f1efe9);--mute:light-dark(#5b5a57,#a2a09a);--line:light-dark(#d4d0c9,#2a2d33);
+--or:#F2A541;--or2:light-dark(#8a5208,#F2A541);--teal:light-dark(#0b6e66,#33c9b9);--glow:light-dark(rgba(242,165,65,.22),rgba(242,165,65,.26))}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html{scroll-behavior:smooth;scroll-padding-top:70px}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 Inter,system-ui,sans-serif;overflow-x:clip}
+a{color:inherit}
+.band{padding:clamp(28px,4vw,64px) max(5vw,16px)}
+.wrap{max-width:1240px;margin:0 auto}
+header{display:flex;align-items:center;justify-content:flex-end;gap:16px;flex-wrap:wrap;padding:6px max(5vw,16px);border-bottom:1px solid var(--line)}
+nav{display:flex;gap:2px;flex-wrap:wrap;justify-content:center}
+nav a{text-decoration:none;color:var(--mute);padding:12px 10px;border-radius:999px;font-size:14px}
+nav a:hover,nav a:focus-visible{color:var(--ink);background:var(--bg2)}
+:focus-visible{outline:2px solid var(--or);outline-offset:3px}
+.hero{text-align:center;padding-bottom:8px;padding-top:round(clamp(12px,2vw,24px),1px)}
+.logo{display:block;width:auto;height:clamp(84px,9.4vw,124px);height:round(clamp(84px,9.4vw,124px),1px);margin:0 auto 6px;color:var(--ink);filter:drop-shadow(0 10px 30px var(--glow))}
+.hero h1{font-size:round(clamp(28px,3.4vw,40px),1px);line-height:round(up,1.2em,1px);margin:0 0 8px;padding:2px 4px;text-wrap:balance;font-weight:700;letter-spacing:0}
+.hero p{color:var(--mute);margin:0 auto;max-width:66ch;text-wrap:balance;font-size:16px}
+/* carousel */
+.stage{position:relative;overflow-x:clip;overflow-y:visible;margin-inline:calc(-1*max(5vw,16px));height:clamp(430px,50vw,500px);perspective:1400px;margin-top:8px;touch-action:pan-y;user-select:none}
+.stage::before{content:"";position:absolute;left:50%;bottom:6%;width:min(900px,90%);height:90px;transform:translateX(-50%);background:radial-gradient(closest-side,color-mix(in srgb,var(--act,var(--or)) 26%,transparent),transparent);pointer-events:none;transition:background .4s}
+.card{position:absolute;left:50%;top:50%;width:var(--cw,260px);height:auto;min-height:calc(var(--cw,260px)*1.42);margin:0;padding:0;border:1px solid var(--line);border-radius:20px;background:var(--card);color:var(--ink);font:inherit;text-align:left;cursor:pointer;overflow:hidden;display:flex;flex-direction:column;
+transition:transform .55s cubic-bezier(.2,.8,.2,1),opacity .4s,box-shadow .4s,filter .4s;box-shadow:0 18px 40px -22px rgba(0,0,0,.55)}
+.card.on{cursor:default;border-color:color-mix(in srgb,var(--s) 75%,var(--line));box-shadow:0 30px 70px -28px color-mix(in srgb,var(--s) 60%,transparent),0 0 0 1px color-mix(in srgb,var(--s) 40%,transparent)}
+.card:not(.on){filter:saturate(.85) brightness(.96)}
+.em{flex:0 0 auto;height:calc(var(--cw,260px)*.72);position:relative;background:linear-gradient(160deg,color-mix(in srgb,var(--c) 26%,var(--bg2)),var(--bg2) 70%);border-bottom:1px solid var(--line);display:grid;place-items:center}
+.em img{width:58%;aspect-ratio:1;border-radius:22%;box-shadow:0 16px 34px -14px rgba(0,0,0,.6);transition:transform .3s}
+.cb{padding:16px 18px 20px;display:flex;flex-direction:column;gap:6px;flex:1}
+.cb h3{margin:0;font-size:22px;line-height:1.15;letter-spacing:-.01em}
+.cb p{margin:0;color:var(--mute);font-size:14.5px;line-height:1.45}
+.plat{font:500 12.5px/1.3 'JetBrains Mono',ui-monospace,monospace;color:var(--mute);margin-top:2px}
+.pill{margin-top:auto;color:var(--ink)!important;border-color:color-mix(in srgb,var(--s) 55%,var(--line))!important;background:color-mix(in srgb,var(--s) 14%,transparent);align-self:flex-start;font:500 12.5px/1 'JetBrains Mono',ui-monospace,monospace;padding:7px 10px;border-radius:999px;border:1px solid var(--line);color:var(--mute);white-space:nowrap}
+.pill i{display:inline-block;width:7px;height:7px;border-radius:50%;background:var(--s);margin-right:7px;vertical-align:1px}
+.ctrl{display:flex;justify-content:center;align-items:center;gap:14px;margin-top:6px}
+.arrow{width:46px;height:46px;border-radius:50%;border:1px solid var(--line);background:var(--card);color:var(--ink);font-size:20px;cursor:pointer}
+.arrow{transition:border-color .4s,color .4s}.arrow:hover{border-color:var(--act,var(--or));color:var(--act,var(--or))}
+.dots{display:flex;gap:4px}
+.dots button{width:44px;height:44px;border:0;background:none;cursor:pointer;display:grid;place-items:center;padding:0}
+.dots button::after{content:"";width:10px;height:10px;border-radius:50%;background:color-mix(in srgb,var(--s) 45%,var(--line));transition:.3s}
+.dots button[aria-current=true]::after{background:var(--s);width:26px;border-radius:6px}
+.detail{text-align:left;max-width:860px;margin:26px auto 0;display:grid;grid-template-columns:minmax(0,1.6fr) minmax(0,1fr);gap:28px;padding:24px 26px;border:1px solid var(--line);border-radius:18px;background:var(--card)}
+.detail h2{margin:0 0 8px;font-size:24px;line-height:1.15}
+.detail p{margin:0 0 10px;color:var(--mute)}
+.detail h4{margin:0 0 8px;font:500 13px/1.3 'JetBrains Mono',ui-monospace,monospace;color:var(--teal)}
+.tags{display:flex;flex-wrap:wrap;gap:6px;margin-bottom:14px}
+.tags span{font-size:13px;padding:5px 9px;border-radius:8px;background:var(--bg2);white-space:nowrap}
+.btn{display:inline-flex;align-items:center;gap:8px;min-height:44px;padding:0 16px;border-radius:12px;background:var(--or);color:#1a1103;font-weight:600;text-decoration:none;font-size:15px}
+.btn.ghost{background:none;border:1px solid var(--line);color:var(--ink)}
+/* skills */
+.skills{background:var(--bg2);border-top:1px solid var(--line)}
+.sk-head{display:flex;justify-content:space-between;align-items:end;gap:20px;flex-wrap:wrap;margin-bottom:24px}
+.sk-head h2{font-size:clamp(28px,3.4vw,40px);line-height:1.2;margin:0 0 6px;letter-spacing:0}
+.sk-head p{margin:0;color:var(--mute);max-width:60ch}
+.search{min-height:44px;font:16px Inter,sans-serif;padding:0 14px;border-radius:12px;border:1px solid var(--line);background:var(--card);color:var(--ink);width:min(300px,100%)}
+.cols{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));border-top:2px solid var(--ink)}
+.col{padding:18px 18px 8px;border-left:1px solid var(--line)}
+.col:first-child{border-left:0;padding-left:0}
+.col h3{margin:0 0 14px;font:500 13px/1.3 'JetBrains Mono',ui-monospace,monospace;color:var(--teal)}
+.sk{padding:12px 0 14px;border-bottom:1px solid var(--line)}
+.sk:last-child{border-bottom:0}
+.sk{display:grid;grid-template-columns:40px minmax(0,1fr);gap:0 12px}.sk>img{width:40px;height:40px;border-radius:10px;margin-top:2px}.sk.noimg{grid-template-columns:minmax(0,1fr)}
+.sk b a{text-decoration:none}.sk b a:hover{text-decoration:underline}
+.sk b{font-size:17px;display:flex;gap:8px;align-items:center;flex-wrap:wrap}
+.sk small{font:500 11.5px/1 'JetBrains Mono',ui-monospace,monospace;padding:4px 7px;border-radius:6px;background:color-mix(in srgb,var(--or) 16%,transparent);color:var(--or2)}
+.sk p{margin:4px 0 0;color:var(--mute);font-size:14.5px;line-height:1.45}
+.none{display:none;color:var(--mute);padding:16px 0}
+.install{margin-top:28px;display:flex;flex-wrap:wrap;align-items:center;gap:12px;padding:16px 18px;border-radius:14px;border:1px dashed var(--line);background:var(--card)}
+.install code{font:15px 'JetBrains Mono',ui-monospace,monospace;overflow-wrap:anywhere;flex:1}
+.install button{min-height:44px;padding:0 16px;border-radius:10px;border:1px solid var(--line);background:var(--bg2);color:var(--ink);font:inherit;cursor:pointer}
+.research{border-top:1px solid var(--line)}
+.rs-head{margin-bottom:24px}.rs-head h2{font-size:clamp(28px,3.4vw,40px);line-height:1.2;margin:0 0 6px;letter-spacing:0}.rs-head p{margin:0;color:var(--mute);max-width:64ch}
+.rgrid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:20px}
+.rc{border:1px solid var(--line);border-radius:18px;background:var(--card);padding:24px 26px;display:flex;flex-direction:column;gap:12px}
+.rc h3{margin:0;font-size:24px;line-height:1.15}
+.rc .q{margin:0;font-size:17px;line-height:1.45}
+.rc p{margin:0;color:var(--mute);font-size:15px}
+.rc ul{margin:0;padding-left:18px;color:var(--mute);font-size:15px}.rc li{margin:3px 0}
+.rc .foot{margin-top:auto;display:flex;flex-wrap:wrap;gap:10px;align-items:center;padding-top:6px}
+.rc .stage-t{font:500 12.5px/1 'JetBrains Mono',ui-monospace,monospace;padding:7px 10px;border-radius:999px;border:1px solid var(--line);color:var(--teal);white-space:nowrap}
+.rmore{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:20px;margin-top:20px}
+.rm{display:flex;gap:16px;align-items:flex-start;padding:16px 20px;border-radius:14px;border:1px dashed var(--line);text-decoration:none}
+.rm:hover{border-color:var(--or)}.rm b{display:block;font-size:16px}.rm span{color:var(--mute);font-size:14.5px}
+.rm svg{flex:none;width:36px;height:36px}
+@media(max-width:800px){.rgrid,.rmore{grid-template-columns:minmax(0,1fr)}}
+.intro{padding-bottom:0}
+.seg{position:sticky;top:10px;z-index:50;display:flex;width:max-content;max-width:calc(100% - 32px);margin:18px auto 0;padding:5px;border-radius:999px;border:1px solid var(--line);background:color-mix(in srgb,var(--card) 96%,transparent);backdrop-filter:blur(12px);-webkit-backdrop-filter:blur(12px);box-shadow:0 10px 30px -18px rgba(0,0,0,.6)}
+.seg a{position:relative;z-index:1;display:grid;place-items:center;min-height:40px;padding:0 clamp(16px,3vw,28px);border-radius:999px;text-decoration:none;color:var(--mute);font-weight:500;font-size:15px;transition:color .3s}
+.seg a[aria-current=true]{color:#1a1103}
+.seg .thumb{position:absolute;top:5px;bottom:5px;left:0;border-radius:999px;background:var(--or);transition:transform .45s cubic-bezier(.2,.8,.2,1),width .45s cubic-bezier(.2,.8,.2,1)}
+#apps{padding-top:12px}
+.seg a:hover,.seg a:focus-visible{background:none}.seg a{line-height:1.3;padding-bottom:1px}
+.hero p{padding-bottom:2px;line-height:24px}
+nav a{line-height:20px}
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
+.dh{display:flex;flex-wrap:wrap;align-items:center;gap:8px 12px}.dh .pill{margin:0}
+.rc .stage-t{white-space:normal;line-height:1.35}
+.install code{word-break:normal;overflow-wrap:normal}
+@media(max-width:900px){.cols{display:block;columns:2;column-gap:0}.col{break-inside:avoid;border-left:0;padding:18px 18px 8px 0}}
+@media(max-width:560px){.cols{columns:1}.col{padding-right:0}.install code{font-size:13.5px}}
+footer{padding:28px max(5vw,16px);border-top:1px solid var(--line);color:var(--mute);font-size:14px}.fin{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap}
+@media(max-width:900px){.cols{grid-template-columns:repeat(2,minmax(0,1fr))}.col:nth-child(3){border-left:0;padding-left:0}.detail{grid-template-columns:minmax(0,1fr);gap:8px}}
+@media(max-width:560px){.cols{grid-template-columns:minmax(0,1fr)}.col{border-left:0;padding-left:0}header{justify-content:center;padding-block:8px}.hero p{font-size:16px}}
+@media(prefers-reduced-motion:reduce){.seg .thumb,.seg a,.card,.dots button::after{transition:none}html{scroll-behavior:auto}}
+</style>
 </head>
 <body>
-  <a class="skip" href="#main">Skip to content</a>
+<header>
+  <nav aria-label="Links"><a href="https://github.com/Ablation-Lab">GitHub</a><a href="https://www.youtube.com/@AblationLab">YouTube</a></nav>
+</header>
 
-  <header class="hero">
-    <div class="wrap">
-      <img class="hero-logo" src="/assets/logo.svg" width="120" height="120" alt="">
-      <h1>Ablation Lab</h1>
-      <p class="tagline">Independent research into how AI agents work, review, evolve and communicate with each other, plus the tools built along the way.</p>
-      <nav class="toc" aria-label="On this page">
+<main id="top">
+<section class="band hero intro">
+  <div class="wrap">
+    <svg xmlns="http://www.w3.org/2000/svg" viewBox="100 80 312 344" class="logo" role="img" aria-label="Ablation Lab logo">
+  
+  
+  <line x1="152" y1="238" x2="360" y2="238" stroke="currentColor" stroke-width="3" opacity="0.28" stroke-linecap="round"/>
+  <g transform="translate(-5 0)"><line x1="198" y1="276" x2="180" y2="326" stroke="var(--or)" stroke-width="5" stroke-linecap="round" opacity="0.55"/><line x1="198" y1="276" x2="234" y2="326" stroke="var(--or)" stroke-width="5" stroke-linecap="round" opacity="0.55"/><line x1="256" y1="276" x2="234" y2="326" stroke="var(--or)" stroke-width="5" stroke-linecap="round" opacity="0.55"/><line x1="256" y1="276" x2="276.7" y2="308.3" stroke="var(--or)" stroke-width="3" stroke-linecap="round" opacity="0.3" stroke-dasharray="2 8"/><line x1="314" y1="276" x2="297.7" y2="307.4" stroke="var(--or)" stroke-width="3" stroke-linecap="round" opacity="0.3" stroke-dasharray="2 8"/><line x1="314" y1="276" x2="342" y2="326" stroke="var(--or)" stroke-width="5" stroke-linecap="round" opacity="0.55"/><line x1="180" y1="326" x2="198" y2="374" stroke="var(--or)" stroke-width="5" stroke-linecap="round" opacity="0.55"/><line x1="234" y1="326" x2="198" y2="374" stroke="var(--or)" stroke-width="5" stroke-linecap="round" opacity="0.55"/><line x1="234" y1="326" x2="256" y2="374" stroke="var(--or)" stroke-width="5" stroke-linecap="round" opacity="0.55"/><line x1="256" y1="374" x2="276.4" y2="343.5" stroke="var(--or)" stroke-width="3" stroke-linecap="round" opacity="0.3" stroke-dasharray="2 8"/><line x1="314" y1="374" x2="298.0" y2="344.5" stroke="var(--or)" stroke-width="3" stroke-linecap="round" opacity="0.3" stroke-dasharray="2 8"/><line x1="342" y1="326" x2="314" y2="374" stroke="var(--or)" stroke-width="5" stroke-linecap="round" opacity="0.55"/><circle cx="198" cy="276" r="14" fill="var(--or)"/><circle cx="256" cy="276" r="14" fill="var(--or)"/><circle cx="314" cy="276" r="14" fill="var(--or)"/><circle cx="180" cy="326" r="14" fill="var(--or)"/><circle cx="234" cy="326" r="14" fill="var(--or)"/><circle cx="288" cy="326" r="14" fill="none" stroke="var(--or)" stroke-width="4" opacity="0.85" stroke-dasharray="6 5"/><circle cx="342" cy="326" r="14" fill="var(--or)"/><circle cx="198" cy="374" r="14" fill="var(--or)"/><circle cx="256" cy="374" r="14" fill="var(--or)"/><circle cx="314" cy="374" r="14" fill="var(--or)"/></g>
+  <line x1="142" y1="150" x2="176" y2="150" stroke="currentColor" stroke-width="6" stroke-linecap="round" opacity="0.7"/><line x1="142" y1="182" x2="164" y2="182" stroke="currentColor" stroke-width="6" stroke-linecap="round" opacity="0.7"/><line x1="142" y1="214" x2="176" y2="214" stroke="currentColor" stroke-width="6" stroke-linecap="round" opacity="0.7"/>
+  <path d="M 116 100 Q 138 102 142 122 L 142 372 Q 142 404 174 404 L 338 404 Q 370 404 370 372 L 370 122 Q 370 106 386 102" fill="none" stroke="currentColor" stroke-width="13" stroke-linecap="round" stroke-linejoin="round"/>
+</svg>
+    <h1>Ablation Lab</h1>
+    <p>Apps, Claude skills &amp; AI Research</p>
+  </div>
+</section>
+<nav class="seg" id="seg" aria-label="Sections"><span class="thumb" aria-hidden="true"></span><a href="#apps" data-t="apps">Apps</a><a href="#skills" data-t="skills">Skills</a><a href="#research" data-t="research">Research</a></nav>
+<section class="band apps" id="apps">
+  <div class="stage" id="stage" role="region" aria-roledescription="carousel" aria-label="Apps"></div>
+  <div class="ctrl">
+    <button class="arrow" id="prev" aria-label="Previous app">&#8592;</button>
+    <div class="dots" id="dots"></div>
+    <button class="arrow" id="next" aria-label="Next app">&#8594;</button>
+  </div>
+  <p class="sr" id="live" aria-live="polite"></p>
+  <article class="detail" id="detail"></article>
+</section>
+
+<section class="band skills" id="skills">
+  <div class="wrap">
+    <div class="sk-head">
+      <div>
+        <h2>Claude skills and plugins</h2>
+        <p>Small, focused add-ons for Claude Code and Claude, built while running the research experiments. Each README explains exactly what the tool runs, reads and sends.</p>
+      </div>
+      <input class="search" id="q" type="search" placeholder="Filter skills" aria-label="Filter skills">
+    </div>
+    <div class="cols" id="cols"></div>
+    <p class="none" id="none" role="status">No skills match that filter.</p>
+    <div class="install">
+      <code id="cmd">/plugin marketplace add Ablation-Lab/plugins</code>
+      <button id="copy" type="button">Copy</button>
+      <span style="color:var(--mute);font-size:14px;flex-basis:100%">Then <code>/plugin install &lt;name&gt;@ablation-lab</code>. Council Dial Lite installs from its own repo.</span>
+    </div>
+  </div>
+</section>
+
+<section class="band research" id="research">
+  <div class="wrap">
+    <div class="rs-head">
+      <h2>Research</h2>
+      <p>Independent research on how AI agents work, review each other and communicate with people. The apps and plugins above grew out of running these experiments. The research itself stays private until the paper is published; the plans are published as the work happens.</p>
+    </div>
+    <div class="rgrid">
+      <article class="rc">
+        <h3>Evolving Review Councils</h3>
+        <p class="q">Do councils of AI reviewers find more real problems than a single reviewer at the same cost, and can they evolve to get better over time?</p>
+        <p>Picture a pull request checked by three AI reviewers, one for correctness, one for security and one for the docs, with a judge ruling on their findings and an appeal re-checking anything the judge threw out or downgraded.</p>
         <ul>
-          <li><a href="#research">Research</a></li>
-          <li><a href="#app">Windows app</a></li>
-          <li><a href="#plugins">Plugins</a></li>
-          <li><a href="#install">Install</a></li>
-          <li><a href="#built">How they were built</a></li>
+          <li>Five ways of dividing the review work, tested on 105 real bugs from public pull requests and security fixes</li>
+          <li>Whether the appeal recovers the judge’s mistakes</li>
+          <li>The best council evolves, then is scored on 105 held-out bugs it never saw</li>
+          <li>What reaches agents that the council can’t control, such as project instructions and connectors</li>
         </ul>
-      </nav>
+        <div class="foot"><span class="stage-t">Pilots done · plan locks before formal runs</span><a class="btn ghost" href="/classic/#research">Read the overview</a></div>
+      </article>
+      <article class="rc">
+        <h3>Human in the Loop</h3>
+        <p class="q">When AI agents can pass work to each other directly, what does a person in the middle still add, and what does it cost?</p>
+        <p>Picture one AI drafting instructions by voice while a person carries them to several coding agents and brings the results back, catching misdirected messages, wrong claims and calls only a human should make along the way.</p>
+        <ul>
+          <li>Setups from a person relaying every message to agents messaging each other directly</li>
+          <li>Errors caught, errors introduced and misrouted messages</li>
+          <li>The time and attention each setup takes</li>
+        </ul>
+        <div class="foot"><span class="stage-t">Plan published</span><a class="btn ghost" href="https://github.com/Ablation-Lab/human-in-the-loop">Read the plan &#8599;</a></div>
+      </article>
     </div>
-  </header>
-
-  <main id="main">
-    <section class="section" id="research" aria-labelledby="research-title">
-      <div class="wrap">
-        <p class="eyebrow" aria-hidden="true"><span class="accent">01</span><span class="sep">/</span>Research</p>
-        <h2 id="research-title">Research</h2>
-
-        <article class="project" aria-labelledby="erc-title">
-          <h3 id="erc-title">Evolving Review Councils</h3>
-          <p>When an AI agent reviews code, it usually works alone. This project asks two questions. Can a small council of AI reviewers, each with its own role, find more real problems than one reviewer at the same cost? And can a council&rsquo;s design be evolved, so that it gets better over time and stays better on work it hasn&rsquo;t seen before?</p>
-          <p>The councils review real software with real, known bugs. Each reviewer works on its own. A judge weighs their findings, and a separate appeal step re-checks the ones the judge threw out, so one wrong call doesn&rsquo;t silently drop a real problem. Every setup is compared with a single reviewer at the same cost. The plan is written down and time-stamped with an independent registry before the formal runs start. It&rsquo;s kept private until the paper, and any later change to it is recorded as a deviation.</p>
-          <p class="status"><span class="status-label">Status</span> In progress. An informal pilot is done, and the formal plan is being finished. The research is private for now and will be made public with the paper, including the plan, the method and the results.</p>
-          <p>Some tools that grew out of this work are already public. They let anyone run a review council in Claude Code and compare council types on their own work. They&rsquo;re tools, not results.</p>
-          <ul class="links">
-            <li><a href="https://github.com/Ablation-Lab/council-dial-lite">Council Dial Lite</a></li>
-            <li><a href="https://github.com/Ablation-Lab/council-dial">Council Dial</a></li>
-          </ul>
-        </article>
-
-        <article class="project" aria-labelledby="hitl-title">
-          <h3 id="hitl-title"><a href="https://github.com/Ablation-Lab/human-in-the-loop">Human in the Loop</a></h3>
-          <p>When AI agents can talk to each other directly, what does keeping a human in the middle actually buy you? The plan, with the hypotheses, the setups to compare and how results are measured, is published in the repo. Field notes from the Evolving Review Councils project are held privately until the paper.</p>
-          <p class="status"><span class="status-label">Status</span> Planning. Nothing has been tested yet.</p>
-        </article>
-
-        <article class="project" aria-labelledby="videos-title">
-          <h3 id="videos-title">Videos</h3>
-          <p>Explainer videos on how the experiments work will be posted on the Ablation Lab YouTube channel.</p>
-          <ul class="links">
-            <li><a href="https://www.youtube.com/@AblationLab">Ablation Lab on YouTube</a></li>
-          </ul>
-        </article>
-
-        <p class="also">Also on GitHub: <a href="https://github.com/Ablation-Lab/research-framework">Research Framework</a>, a lightweight template for keeping a research project on one core question.</p>
-      </div>
-    </section>
-
-    <section class="section" id="app" aria-labelledby="app-title">
-      <div class="wrap">
-        <p class="eyebrow" aria-hidden="true"><span class="accent">02</span><span class="sep">/</span>Windows app</p>
-        <h2 id="app-title">Windows app</h2>
-        <ul class="cards cards-single">
-          <li class="card">
-            <h3><a href="https://github.com/Ablation-Lab/stowdeck">Stowdeck</a></h3>
-            <p class="meta"><span class="nobr">Desktop app</span> <span class="dot" aria-hidden="true">·</span> <span class="nobr">Windows 10 or 11 (64-bit)</span></p>
-            <p>A Windows app for your Claude Code sessions: see what&rsquo;s running now and what you worked on in the last 24 hours, 3, 7 or 30 days, save your whole set of sessions as a snapshot and reopen them in one click, each resuming its conversation, and start new sessions. A Terminals tab lists your other terminal windows, such as other CLI agents and dev servers, so they can go in a snapshot too.</p>
-            <p class="card-links"><a href="https://github.com/Ablation-Lab/stowdeck/releases/latest">Download Stowdeck</a></p>
-          </li>
-        </ul>
-      </div>
-    </section>
-
-    <section class="section" id="plugins" aria-labelledby="plugins-title">
-      <div class="wrap">
-        <p class="eyebrow" aria-hidden="true"><span class="accent">03</span><span class="sep">/</span>Plugins</p>
-        <h2 id="plugins-title">Claude plugins</h2>
-        <p>Each adds a skill to Claude, and its repo&rsquo;s README has install steps and explains exactly what the tool runs, reads and sends.</p>
-        <ul class="cards">
-          <li class="card">
-            <h3><a href="https://github.com/Ablation-Lab/council-dial">Council Dial</a></h3>
-            <p class="meta"><span class="nobr">Works in Claude Code</span> <span class="dot" aria-hidden="true">·</span> <span class="nobr">needs Node.js 18+</span> <span class="dot" aria-hidden="true">·</span> <span class="nobr">install as <code>council-dial</code></span></p>
-            <p>Gets Claude to run a review council of subagents, set up the way you choose: specialised or generalist reviewers, and a judge, a pooled list or a majority consensus to combine their findings. You can also add debate, sequential and single-reviewer baseline runs. Claude tells you how many subagents a run will use and waits for your yes, and each run goes into a log so you can compare council types over time.</p>
-          </li>
-          <li class="card">
-            <h3><a href="https://github.com/Ablation-Lab/video-review-tool">Cutproof</a></h3>
-            <p class="meta"><span class="nobr">Works in Claude Code on Windows</span> <span class="dot" aria-hidden="true">·</span> <span class="nobr">needs ffmpeg</span> <span class="dot" aria-hidden="true">·</span> <span class="nobr">install as <code>cutproof</code></span></p>
-            <p>Turns a rendered video or a Remotion project into a review pack Claude can check without watching it. It flags typos, numbers that don&rsquo;t match the voiceover, text shown too briefly to read, and audio problems such as clipping, clicks and long silences, each with its timestamp in the video.</p>
-          </li>
-          <li class="card">
-            <h3><a href="https://github.com/Ablation-Lab/claude-lore">Lore Lookup</a></h3>
-            <p class="meta"><span class="nobr">Works in Claude Code and the Claude app</span> <span class="dot" aria-hidden="true">·</span> <span class="nobr">install as <code>lore-lookup</code></span></p>
-            <p>When you ask about Claude, Claude Code or the Claude apps, Claude looks the answer up in Anthropic&rsquo;s online docs, help pages and release notes, and replies with links to the pages it used, instead of answering from memory. If something can&rsquo;t be confirmed there, Claude says so.</p>
-          </li>
-          <li class="card">
-            <h3><a href="https://github.com/Ablation-Lab/seaready">Seaready</a></h3>
-            <p class="meta"><span class="nobr">Works in Claude Code</span> <span class="dot" aria-hidden="true">·</span> <span class="nobr">needs Node.js 18+ and git 2.44+</span> <span class="dot" aria-hidden="true">·</span> <span class="nobr">install as <code>seaready</code></span></p>
-            <p>Checks a plugin repo before you submit it to Anthropic&rsquo;s plugin directory, to catch many of the problems the portal would block or hold it for, such as plugin names already taken, hidden Unicode and personal emails in the git history. It then drafts your answers for the submission form.</p>
-          </li>
-          <li class="card">
-            <h3><a href="https://github.com/Ablation-Lab/stowdeck">Stowdeck</a></h3>
-            <p class="meta"><span class="nobr">Works in Claude Code on Windows</span> <span class="dot" aria-hidden="true">·</span> <span class="nobr">needs the Stowdeck app</span> <span class="dot" aria-hidden="true">·</span> <span class="nobr">install as <code>stowdeck</code></span></p>
-            <p>Gives Claude a skill and commands to list your running and recent Claude Code sessions and saved snapshots, save a snapshot and open the Stowdeck app.</p>
-          </li>
-          <li class="card">
-            <h3><a href="https://github.com/Ablation-Lab/bench-diary">Bench Diary</a></h3>
-            <p class="meta"><span class="nobr">Works in Claude Code</span> <span class="dot" aria-hidden="true">·</span> <span class="nobr">needs Node.js 18+</span> <span class="dot" aria-hidden="true">·</span> <span class="nobr">install as <code>bench-diary</code></span></p>
-            <p>Keeps your research notes up to date as you work. Turn it on in a conversation, and Claude logs the notes, decisions, anecdotes and experiment ideas you mention into the right Markdown doc in your project. Each time, it tells you in one line what it logged, with an undo, and it leaves out secrets and personal details.</p>
-          </li>
-          <li class="card">
-            <h3><a href="https://github.com/Ablation-Lab/langparity">Langparity</a></h3>
-            <p class="meta"><span class="nobr">Works in Claude Code</span> <span class="dot" aria-hidden="true">·</span> <span class="nobr">needs Node.js 18+</span> <span class="dot" aria-hidden="true">·</span> <span class="nobr">install as <code>langparity</code></span></p>
-            <p>Checks translations of your app or docs against their source; it doesn&rsquo;t translate for you. A local script flags missing or added text, broken placeholders and formatting, changed numbers and text left untranslated. Claude then reads each pair for meaning and tone and suggests a corrected translation for each problem it confirms.</p>
-          </li>
-          <li class="card">
-            <h3><a href="https://github.com/Ablation-Lab/tangent-jar">Tangent Jar</a></h3>
-            <p class="meta"><span class="nobr">Works in Claude Code</span> <span class="dot" aria-hidden="true">·</span> <span class="nobr">needs Node.js 18+</span> <span class="dot" aria-hidden="true">·</span> <span class="nobr">install as <code>tangent-jar</code></span></p>
-            <p>Helps you stay on your main task in a focus session you start. When a side question comes up, Claude parks it in a list in your project for later (asking first unless you said &ldquo;park this&rdquo;) and nudges you back. You get three tangent tokens per session; after that Claude still parks each tangent, with some playful pushback.</p>
-          </li>
-        </ul>
-      </div>
-    </section>
-
-    <section class="section" id="install" aria-labelledby="install-title">
-      <div class="wrap">
-        <p class="eyebrow" aria-hidden="true"><span class="accent">04</span><span class="sep">/</span>Install</p>
-        <h2 id="install-title">Install from the Ablation Lab marketplace</h2>
-        <p>In Claude Code, add the marketplace once:</p>
-        <pre class="cmd"><code>/plugin marketplace add <span class="nobr">Ablation-Lab/plugins</span></code></pre>
-        <p>Then install a plugin by the name after &ldquo;install as&rdquo; on its card, for example:</p>
-        <pre class="cmd"><code>/plugin install <span class="nobr">tangent-jar@ablation-lab</span></code></pre>
-        <ul class="links">
-          <li><a href="https://github.com/Ablation-Lab/plugins">The marketplace on GitHub</a></li>
-        </ul>
-      </div>
-    </section>
-
-    <section class="section" id="built" aria-labelledby="built-title">
-      <div class="wrap">
-        <p class="eyebrow" aria-hidden="true"><span class="accent">05</span><span class="sep">/</span>How they were built</p>
-        <h2 id="built-title">How these tools were built</h2>
-        <p>The plugins were built with Claude Code. Seaready, the plugin submission checker, was built first and run on its own repository, then used to check Tangent Jar, Bench Diary, Langparity and Council Dial before they were submitted to the Claude plugin directory.</p>
-        <p>Those four also went through a review council of three reviewers and a judge, then two rounds of fixes, each rechecked by a fresh reviewer. The issues left after that are listed under Limits in each README. Seaready is our own pre-check; the directory&rsquo;s validation and Anthropic&rsquo;s reviewers make the actual decision.</p>
-      </div>
-    </section>
-  </main>
-
-  <footer class="footer">
-    <div class="wrap">
-      <ul class="footer-links">
-        <li><a href="https://github.com/Ablation-Lab">GitHub</a></li>
-        <li><a href="https://www.youtube.com/@AblationLab">YouTube</a></li>
-      </ul>
-      <p>Research by George, Ablation Lab.</p>
-      <p>Not affiliated with Anthropic.</p>
-      <p>Made with Claude and Claude Code.</p>
+    <div class="rmore">
+      <a class="rm" href="https://github.com/Ablation-Lab/research-framework"><svg viewBox="0 0 36 36" aria-hidden="true"><rect x="3" y="3" width="30" height="30" rx="8" fill="none" stroke="var(--teal)" stroke-width="2.5"/><circle cx="18" cy="18" r="4" fill="var(--or)"/><path d="M18 14V8M22 18h6M18 22v6M14 18H8" stroke="var(--teal)" stroke-width="2.5" stroke-linecap="round"/></svg><div><b>Research Framework</b><span>A template that keeps a project on one core question: every idea is linked back to it or parked.</span></div></a>
+      <a class="rm" href="https://www.youtube.com/@AblationLab"><svg viewBox="0 0 36 36" aria-hidden="true"><rect x="3" y="7" width="30" height="22" rx="7" fill="none" stroke="var(--or)" stroke-width="2.5"/><path d="M15 13l8 5-8 5z" fill="var(--or)"/></svg><div><b>Ablation Lab on YouTube</b><span>Explainers and short animated films about the research as it happens.</span></div></a>
     </div>
-  </footer>
+  </div>
+</section>
+</main>
+
+<footer>
+  <div class="wrap fin">
+  <span>Research by George, Ablation Lab</span>
+  <span class="flinks"><a href="/domains/">Domains</a> &middot; <a href="/classic/">Previous version of this site</a> &middot; <a href="https://github.com/Ablation-Lab">GitHub</a></span>
+  </div>
+</footer>
+
+<script>
+{
+const IMG={"sk_dlite": "/assets/icons/council-dial-lite.svg", "sk_snip": "/assets/icons/snipdrop.svg", "sk_trail": "/assets/icons/trailsign.svg", "takewell": "/assets/icons/takewell.png", "parley": "/assets/icons/parley.png", "lab3d": "/assets/icons/ablation-lab-3d.svg", "promorg": "/assets/icons/promorg.png", "stowdeck": "/assets/icons/stowdeck.png", "sk_bench": "/assets/icons/bench-diary.png", "sk_lore": "/assets/icons/lore-lookup.png", "sk_dial": "/assets/icons/council-dial.png", "sk_lang": "/assets/icons/langparity.png", "sk_peek": "/assets/icons/peekstop.png", "sk_sea": "/assets/icons/seaready.png", "sk_jar": "/assets/icons/tangent-jar.png", "sk_cut": "/assets/icons/cutproof.png", "sk_stow": "/assets/icons/stowdeck-plugin.png"};
+const ST={'In progress':'#e5534b','Testing':'#4c9be8','Close to release':'#F2A541','Released':'#3bd16f'};
+const APPS=[
+{id:'takewell',name:'Takewell',c:'#2d7d6e',tag:'A simple, private medicine reminder.',plat:'Android',status:'Testing',
+ desc:'A private medicine reminder for your phone. Build a daily schedule by picking from a list of common UK medicines or adding your own, with weekday and weekend routine times and a guided setup. A Today checklist and on-phone reminders let you mark each dose as taken or snooze it, as-needed medicines are logged separately, and you can pause a medicine for a while. Refills track stock and days left, History shows what you have taken, and you can export your schedule to your calendar. Everything stays on the phone, encrypted, with medicine names hidden on the lock screen.',
+ stack:['TypeScript','React Native','Expo','Android'],links:[]},
+{id:'parley',name:'Parley',c:'#7c8cff',tag:'Claude in conversation with another AI.',plat:'Windows',status:'In progress',
+ desc:'Sets a Claude Code session talking with another AI model: a local one through LM Studio or llama-server, OpenAI\u2019s GPT or Google\u2019s Gemini. Approve each message as it goes, or run an unattended series overnight with a spending cap. Every session is logged in full, with cost estimates, transcript export and resume, and API keys kept in Windows Credential Manager.',
+ stack:['C# / .NET 10','WPF','Claude Code','Local and hosted models'],links:[]},
+{id:'lab3d',name:'Ablation Lab 3D',c:'#F2A541',tag:'View, take apart and create 3D models.',plat:'Windows + browser',status:'Close to release',
+ desc:'A 3D model viewer and maker. Orbit, explode and pull models apart part by part, change colours and finishes, and scan for parts that clip or float. Describe a brand new model, or a change to one, and Claude Code builds it, with earlier versions kept to restore. Import your own STL, OBJ and GLB files, and export to STL for 3D printing. Comes with fan-made concept graphics cards, drones and more.',
+ stack:['C# / .NET 10','WPF + WebView2','three.js','WebGPU (experimental)'],links:[]},
+{id:'promorg',name:'Promorg',c:'#e0a43a',tag:'Every music promo, sorted into one list.',plat:'Windows',status:'Testing',
+ desc:'For music channels, labels and radio shows. Promorg reads your mailboxes, sorts every email into Promos, Messages, Direct and Other, turns promos into one tidy list of releases and lets you track each one from new to uploaded. Nothing is ever deleted from your mailbox.',
+ stack:['C# / .NET 10','WPF','Gmail and IMAP'],links:[]},
+{id:'stowdeck',name:'Stowdeck',c:'#d98a6a',tag:'Save and restore your Claude Code, terminal and dev server sessions.',plat:'Windows',status:'Released',
+ desc:'See what is running now and what you worked on in the last 24 hours, 3, 7 or 30 days. Save your whole set of sessions as a snapshot and reopen them in one click, each resuming its conversation. A Terminals tab covers your other CLI agents and dev servers too.',
+ stack:['C# / .NET','WPF','Claude Code plugin'],links:[['View on GitHub','https://github.com/Ablation-Lab/stowdeck']]}
+];
+const SKILLS=[
+{g:'Review councils',items:[
+ ['Council Dial Lite','sk_dlite','','Runs a review council of read-only subagents set up your way: specialised or generalist reviewers, a judge with an appeal, a pooled list or a majority vote. Every run is logged so you can compare council types.','https://github.com/Ablation-Lab/council-dial-lite'],
+ ['Council Dial','sk_dial','','The full edition, with a local book-keeping script that fills in the briefs, checks the counts and keeps the review log.','https://github.com/Ablation-Lab/council-dial']]},
+{g:'Focus and research',items:[
+ ['Tangent Jar','sk_jar','','Keeps a focus session on track: side questions get parked for later, with three tangent tokens per session.','https://github.com/Ablation-Lab/tangent-jar'],
+ ['Bench Diary','sk_bench','','Logs the notes, decisions and experiment ideas you mention into the right research doc, with a one-line undo.','https://github.com/Ablation-Lab/bench-diary'],
+ ['Peekstop','sk_peek','','Keeps blind research blind: Claude checks a file’s label before reading it and stops if it is not blind-safe.','https://github.com/Ablation-Lab/peekstop'],
+ ['Stowdeck','sk_stow','','Lets Claude list your sessions, save a snapshot and open the Stowdeck app.','https://github.com/Ablation-Lab/stowdeck']]},
+{g:'Building and shipping',items:[
+ ['Seaready','sk_sea','','Checks a plugin repo before you submit it to the directory, then drafts your answers for the submission form.','https://github.com/Ablation-Lab/seaready'],
+ ['Langparity','sk_lang','','Checks translations against their source: missing text, broken placeholders, changed numbers, then meaning and tone.','https://github.com/Ablation-Lab/langparity'],
+ ['Lore Lookup','sk_lore','','Answers questions about Claude from Anthropic’s own docs and release notes, with links, instead of from memory.','https://github.com/Ablation-Lab/claude-lore'],
+ ['TrailSign','sk_trail','In progress','Shows new users what Claude can do: one command, a menu of goals and short cards linking to Anthropic’s pages.','']]},
+{g:'Media and capture',items:[
+ ['Cutproof','sk_cut','','Turns a video into a review pack Claude can check without watching it: frames, on-screen text, narration and audio problems, each with a timestamp.','https://github.com/Ablation-Lab/video-review-tool'],
+ ['SnipDrop','sk_snip','','A Windows tray snipping tool that saves snips to a Claude inbox, with a /snip skill to read the latest ones.','']]}
+];
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const stage=document.getElementById('stage'),dots=document.getElementById('dots'),detail=document.getElementById('detail');
+const N=APPS.length;let act=2;
+stage.innerHTML=APPS.map((a,i)=>`<button class="card" data-i="${i}" style="--c:${a.c};--s:${ST[a.status]}" aria-label="${esc(a.name)}"><div class="em"><img src="${IMG[a.id]}" alt="" draggable="false"></div><div class="cb"><h3>${esc(a.name)}</h3><p>${esc(a.tag)}</p><span class="plat">${esc(a.plat)}</span><span class="pill"><i></i>${esc(a.status)}</span></div></button>`).join('');
+dots.innerHTML=APPS.map((a,i)=>`<button data-i="${i}" style="--s:${ST[a.status]}" aria-label="Show ${esc(a.name)}"></button>`).join('');
+const cards=[...stage.children];
+const SC=[1.1,.9,.8];
+function layout(){
+  const W=stage.clientWidth,narrow=W<760;
+  const cw=narrow?Math.min(270,W*.68):Math.max(200,Math.min(270,W/5.3));
+  stage.style.setProperty('--cw',cw+'px');
+  const g1=(cw*SC[0]+cw*SC[1])/2+(narrow?-cw*.35:22);
+  const g2=g1+(cw*SC[1]+cw*SC[2])/2+(narrow?-cw*.35:22);
+  cards.forEach((c,i)=>{
+    let o=((i-act)%N+N)%N;if(o>2)o-=N;
+    const a=Math.abs(o),x=[0,g1,g2][a]*Math.sign(o);
+    c.style.transform=`translate(-50%,-50%) translateX(${x}px) rotateY(${-o*9}deg) scale(${SC[a]})`;
+    c.style.zIndex=10-a;c.style.opacity=narrow&&a===2?0:(a===2?.8:1);
+    c.style.pointerEvents=narrow&&a===2?'none':'auto';c.inert=narrow&&a===2;
+    c.classList.toggle('on',o===0);c.tabIndex=o===0||!narrow||a<2?0:-1;
+    c.setAttribute('aria-current',o===0);
+  });
+  [...dots.children].forEach((d,i)=>d.setAttribute('aria-current',i===act));
+  document.documentElement.style.setProperty('--act',ST[APPS[act].status]);
+}
+function show(){
+  const a=APPS[act];
+  detail.innerHTML=`<div><h2 class="dh">${esc(a.name)} <span class="pill" style="--s:${ST[a.status]}"><i></i>${esc(a.status)}</span></h2><p>${esc(a.desc)}</p></div><div><h4>Built with</h4><div class="tags">${a.stack.map(t=>`<span>${esc(t)}</span>`).join('')}</div>${a.links.length?a.links.map(([t,u])=>`<a class="btn" href="${esc(u)}">${esc(t)} &#8599;</a>`).join(''):`<a class="btn ghost" href="https://www.youtube.com/@AblationLab">Follow progress</a>`}</div>`;
+  document.getElementById('live').textContent=`${a.name}, ${a.status}`;
+}
+function go(i){act=(i+N)%N;layout();show()}
+stage.addEventListener('click',e=>{if(Date.now()-swiped<350)return;const c=e.target.closest('.card');if(c&&+c.dataset.i!==act)go(+c.dataset.i)});
+dots.addEventListener('click',e=>{const b=e.target.closest('button');if(b)go(+b.dataset.i)});
+document.getElementById('prev').onclick=()=>go(act-1);
+document.getElementById('next').onclick=()=>go(act+1);
+document.addEventListener('keydown',e=>{if(e.target.matches('input')||e.altKey||e.ctrlKey||e.metaKey||e.shiftKey)return;if(e.key==='ArrowLeft')go(act-1);if(e.key==='ArrowRight')go(act+1)});
+let sx=null;
+stage.addEventListener('pointerdown',e=>{sx=e.clientX});
+let swiped=0;stage.addEventListener('pointerup',e=>{if(sx===null)return;const d=e.clientX-sx;sx=null;if(Math.abs(d)>45){swiped=Date.now();go(act+(d<0?1:-1))}});
+stage.addEventListener('pointercancel',()=>{sx=null});
+const ro=new ResizeObserver(layout);ro.observe(stage);
+const still=matchMedia('(prefers-reduced-motion: reduce)').matches;
+stage.addEventListener('pointermove',e=>{
+  if(still||e.pointerType!=='mouse')return;const c=cards[act],r=c.getBoundingClientRect();
+  if(e.clientX<r.left||e.clientX>r.right||e.clientY<r.top||e.clientY>r.bottom){c.querySelector('.em img').style.transform='';return}
+  const px=(e.clientX-r.left)/r.width-.5,py=(e.clientY-r.top)/r.height-.5;
+  c.querySelector('.em img').style.transform=`translate(${px*10}px,${py*10}px)`;
+});
+go(act);
+const seg=document.getElementById('seg'),thumb=seg.querySelector('.thumb'),tabs=[...seg.querySelectorAll('a')];
+let lock=0;
+function mark(id){tabs.forEach(t=>{const on=t.dataset.t===id;t.setAttribute('aria-current',on);if(on){const r=t.getBoundingClientRect(),p=seg.getBoundingClientRect();thumb.style.width=r.width+'px';thumb.style.transform=`translateX(${r.left-p.left-seg.clientLeft}px)`}})}
+function spy(){if(Date.now()<lock)return;let cur='apps';for(const t of tabs){const el=document.getElementById(t.dataset.t);if(el.getBoundingClientRect().top<window.innerHeight*.45)cur=t.dataset.t}
+ if(window.innerHeight+window.scrollY>=document.documentElement.scrollHeight-4)cur='research';mark(cur)}
+seg.addEventListener('click',e=>{const t=e.target.closest('a');if(!t)return;e.preventDefault();mark(t.dataset.t);lock=Date.now()+2500;
+ document.getElementById(t.dataset.t).scrollIntoView({behavior:still?'auto':'smooth',block:'start'})});
+addEventListener('scroll',spy,{passive:true});addEventListener('scrollend',()=>{lock=0;spy()});const sro=new ResizeObserver(spy);sro.observe(seg);spy();
+const cols=document.getElementById('cols'),q=document.getElementById('q'),none=document.getElementById('none');
+function renderSkills(){
+  const f=q.value.trim().toLowerCase();let n=0;
+  cols.innerHTML=SKILLS.map(g=>{const it=g.items.filter(s=>!f||(s[0]+' '+s[3]+' '+g.g).toLowerCase().includes(f));n+=it.length;
+    return `<div class="col"><h3>${esc(g.g)}</h3>${it.map(([nm,ic,b,d,u])=>`<div class="sk${ic?'':' noimg'}">${ic?`<img src="${IMG[ic]}" alt="">`:''}<div><b>${u?`<a href="${esc(u)}">${esc(nm)}</a>`:esc(nm)}${b?`<small>${esc(b)}</small>`:''}</b><p>${esc(d)}</p></div></div>`).join('')||'<p class="sk" style="color:var(--mute)">None here</p>'}</div>`}).join('');
+  none.style.display=n?'none':'block';
+}
+q.addEventListener('input',renderSkills);renderSkills();
+document.getElementById('copy').addEventListener('click',async e=>{
+  try{await navigator.clipboard.writeText(document.getElementById('cmd').textContent);e.target.textContent='Copied'}catch{const r=document.createRange();r.selectNodeContents(document.getElementById('cmd'));const sel=getSelection();sel.removeAllRanges();sel.addRange(r);e.target.textContent='Press Ctrl+C'}
+  setTimeout(()=>e.target.textContent='Copy',1800);
+});
+}
+</script>
 </body>
 </html>

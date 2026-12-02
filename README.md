@@ -1,10 +1,11 @@
 # ablationlab.org
 
-The Ablation Lab website: one static page, plain HTML and CSS, no build step and no JavaScript. Hosted on GitHub Pages.
+The Ablation Lab website: static pages, plain HTML, CSS and a little JavaScript, with no build step. Hosted on GitHub Pages.
 
-- `index.html`: the page and its styles.
-- Styles live in a `<style>` block in the `<head>` of `index.html`, so the page renders without a second request. Colours and type match the explainer videos.
-- `assets/`: logo, icons, Open Graph image and self-hosted fonts (Inter and JetBrains Mono, both under the SIL Open Font License; licences in `assets/fonts/`).
+- `index.html`: the home page (apps carousel, Claude skills and research). Its styles and script are inline; the app and skill icons are in `assets/icons/`. App and skill details live in two lists (`APPS` and `SKILLS`) near the top of the script.
+- `classic/index.html`: the previous single-page site, kept at ablationlab.org/classic/. No JavaScript; styles in a `<style>` block in its `<head>`.
+- `domains/index.html`: the domain enquiries page.
+- `assets/`: logo, icons (app and skill icons in `assets/icons/`), Open Graph image and self-hosted fonts (Inter and JetBrains Mono, both under the SIL Open Font License; licences in `assets/fonts/`).
 - `_source/`: the Open Graph image's source and render script. GitHub Pages' Jekyll build skips folders starting with `_`, so it isn't published.
 - `CNAME`: the custom domain.
 
