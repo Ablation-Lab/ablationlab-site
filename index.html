@@ -125,8 +125,8 @@ transition:transform .55s cubic-bezier(.2,.8,.2,1),opacity .4s,box-shadow .4s,fi
 .rm svg{flex:none;width:36px;height:36px}
 @media(max-width:800px){.rgrid,.rmore{grid-template-columns:minmax(0,1fr)}}
 .intro{padding-bottom:0}
-.seg{position:sticky;top:10px;z-index:50;display:flex;width:max-content;max-width:calc(100% - 32px);margin:18px auto 0;padding:5px;border-radius:999px;border:1px solid var(--line);background:color-mix(in srgb,var(--card) 96%,transparent);backdrop-filter:blur(12px);-webkit-backdrop-filter:blur(12px);box-shadow:0 10px 30px -18px rgba(0,0,0,.6)}
-.seg a{position:relative;z-index:1;display:grid;place-items:center;min-height:40px;padding:0 clamp(16px,3vw,28px);border-radius:999px;text-decoration:none;color:var(--mute);font-weight:500;font-size:15px;transition:color .3s}
+.seg{position:sticky;top:10px;z-index:50;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));width:max-content;max-width:calc(100% - 32px);margin:18px auto 0;padding:5px;border-radius:999px;border:1px solid var(--line);background:color-mix(in srgb,var(--card) 96%,transparent);backdrop-filter:blur(12px);-webkit-backdrop-filter:blur(12px);box-shadow:0 10px 30px -18px rgba(0,0,0,.6)}
+.seg a{position:relative;z-index:1;display:grid;place-items:center;min-height:40px;min-width:clamp(88px,9vw,112px);padding:0 14px;border-radius:999px;text-decoration:none;color:var(--mute);font-weight:500;font-size:15px;transition:color .3s}
 .seg a[aria-current=true]{color:#1a1103}
 .seg .thumb{position:absolute;top:5px;bottom:5px;left:0;border-radius:999px;background:var(--or);transition:transform .45s cubic-bezier(.2,.8,.2,1),width .45s cubic-bezier(.2,.8,.2,1)}
 #apps{padding-top:12px}
