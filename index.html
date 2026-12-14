@@ -139,6 +139,24 @@ nav a{line-height:20px}
 .install code{word-break:normal;overflow-wrap:normal}
 @media(max-width:900px){.cols{display:block;columns:2;column-gap:0}.col{break-inside:avoid;border-left:0;padding:18px 18px 8px 0}}
 @media(max-width:560px){.cols{columns:1}.col{padding-right:0}.install code{font-size:13.5px}}
+.now{margin:0 0 14px!important;padding:12px 14px;border-radius:12px;background:var(--bg2);font-size:15px;color:var(--ink)!important}
+.now b{display:block;font:500 12.5px/1.3 'JetBrains Mono',ui-monospace,monospace;color:var(--teal);margin-bottom:4px}
+.acts{display:flex;flex-wrap:wrap;gap:8px}
+.checked{text-align:center;color:var(--mute);font-size:13px;margin:12px 0 0}
+.moreapps{padding-block:clamp(22px,3vw,40px);border-top:1px solid var(--line)}
+.mo-head{margin-bottom:14px}.mo-head h2{font-size:clamp(19px,2vw,23px);line-height:1.2;margin:0 0 2px}.mo-head p{margin:0;color:var(--mute);font-size:14.5px;max-width:64ch}
+.mgrid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px}
+.mc{display:flex;flex-direction:column;gap:8px;padding:14px 16px;border:1px solid var(--line);border-radius:14px;background:var(--card);text-align:left}
+.mh{display:flex;gap:10px;align-items:center}.mh img{width:40px;height:40px;border-radius:10px;flex:none}
+.mh h3{margin:0 0 4px;font-size:16.5px;line-height:1.15}.mh .pill{display:inline-block;padding:4px 7px;font-size:11px}
+.mc p{margin:0;font-size:14px;line-height:1.4}
+.mc ul{margin:0;padding-left:16px;color:var(--mute);font-size:13px;line-height:1.4}.mc li{margin:2px 0}
+.mc .acts{margin-top:auto;padding-top:4px;gap:6px}.mc .btn{min-height:34px;padding:0 11px;font-size:13px;border-radius:10px}
+.seg{transition:opacity .3s,background-color .3s}
+.seg.stuck{opacity:.5;background:color-mix(in srgb,var(--card) 60%,transparent);backdrop-filter:blur(4px);-webkit-backdrop-filter:blur(4px);box-shadow:none}
+.seg.stuck:hover,.seg.stuck:focus-within,.seg.stuck.awake{opacity:1;background:color-mix(in srgb,var(--card) 96%,transparent);backdrop-filter:blur(12px);-webkit-backdrop-filter:blur(12px)}
+@media(max-width:1100px){.mgrid{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:560px){.mgrid{grid-template-columns:minmax(0,1fr)}}
 footer{padding:28px max(5vw,16px);border-top:1px solid var(--line);color:var(--mute);font-size:14px}.fin{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap}
 @media(max-width:900px){.cols{grid-template-columns:repeat(2,minmax(0,1fr))}.col:nth-child(3){border-left:0;padding-left:0}.detail{grid-template-columns:minmax(0,1fr);gap:8px}}
 @media(max-width:560px){.cols{grid-template-columns:minmax(0,1fr)}.col{border-left:0;padding-left:0}header{justify-content:center;padding-block:8px}.hero p{font-size:16px}}
@@ -176,6 +194,7 @@ footer{padding:28px max(5vw,16px);border-top:1px solid var(--line);color:var(--m
   </div>
   <p class="sr" id="live" aria-live="polite"></p>
   <article class="detail" id="detail"></article>
+  <p class="checked" id="checked"></p>
 </section>
 
 <section class="band skills" id="skills">
@@ -197,11 +216,21 @@ footer{padding:28px max(5vw,16px);border-top:1px solid var(--line);color:var(--m
   </div>
 </section>
 
+<section class="band moreapps" id="more-apps">
+  <div class="wrap">
+    <div class="mo-head">
+      <h2>More Windows apps</h2>
+      <p>Earlier utilities, each a faster or clearer take on a tool Windows already has.</p>
+    </div>
+    <div class="mgrid" id="more"></div>
+  </div>
+</section>
+
 <section class="band research" id="research">
   <div class="wrap">
     <div class="rs-head">
       <h2>Research</h2>
-      <p>Independent research on how AI agents work, review each other and communicate with people. The apps and plugins above grew out of running these experiments. The research itself stays private until the paper is published; the plans are published as the work happens.</p>
+      <p>Independent research on how AI agents work, review each other and communicate with people. Many of the plugins above grew out of running these experiments. The research itself stays private until the paper is published; the plans are published as the work happens.</p>
     </div>
     <div class="rgrid">
       <article class="rc">
@@ -238,40 +267,60 @@ footer{padding:28px max(5vw,16px);border-top:1px solid var(--line);color:var(--m
 
 <footer>
   <div class="wrap fin">
-  <span>Research by George, Ablation Lab</span>
+  <span>Research by George, Ablation Lab. Independent and not affiliated with Anthropic.</span>
   <span class="flinks"><a href="/domains/">Domains</a> &middot; <a href="/classic/">Previous version of this site</a> &middot; <a href="https://github.com/Ablation-Lab">GitHub</a></span>
   </div>
 </footer>
 
 <script>
 {
-const IMG={"sk_dlite": "/assets/icons/council-dial-lite.svg", "sk_snip": "/assets/icons/snipdrop.svg", "sk_trail": "/assets/icons/trailsign.svg", "takewell": "/assets/icons/takewell.png", "parley": "/assets/icons/parley.png", "lab3d": "/assets/icons/ablation-lab-3d.svg", "promorg": "/assets/icons/promorg.png", "stowdeck": "/assets/icons/stowdeck.png", "sk_bench": "/assets/icons/bench-diary.png", "sk_lore": "/assets/icons/lore-lookup.png", "sk_dial": "/assets/icons/council-dial.png", "sk_lang": "/assets/icons/langparity.png", "sk_peek": "/assets/icons/peekstop.png", "sk_sea": "/assets/icons/seaready.png", "sk_jar": "/assets/icons/tangent-jar.png", "sk_cut": "/assets/icons/cutproof.png", "sk_stow": "/assets/icons/stowdeck-plugin.png"};
-const ST={'In progress':'#e5534b','Testing':'#4c9be8','Close to release':'#F2A541','Released':'#3bd16f'};
+const IMG={"sk_dlite": "/assets/icons/council-dial-lite.svg", "sk_snip": "/assets/icons/snipdrop.svg", "sk_trail": "/assets/icons/trailsign.svg", "takewell": "/assets/icons/takewell.png", "parley": "/assets/icons/parley.png", "lab3d": "/assets/icons/ablation-lab-3d.svg", "promorg": "/assets/icons/promorg.png", "stowdeck": "/assets/icons/stowdeck.png", "sk_bench": "/assets/icons/bench-diary.png", "sk_lore": "/assets/icons/lore-lookup.png", "sk_dial": "/assets/icons/council-dial.png", "sk_lang": "/assets/icons/langparity.png", "sk_peek": "/assets/icons/peekstop.png", "sk_sea": "/assets/icons/seaready.png", "sk_jar": "/assets/icons/tangent-jar.png", "sk_cut": "/assets/icons/cutproof.png", "sk_stow": "/assets/icons/stowdeck-plugin.png", "airscope": "/assets/icons/airscope.svg", "winscope": "/assets/icons/winscope.svg", "w11": "/assets/icons/w11-tweaker.svg", "photoscope": "/assets/icons/photoscope.png"};
+const ST={'In progress':'#e5534b','Testing':'#4c9be8','Close to release':'#F2A541','Released':'#3bd16f','Source only':'#8b93a1'};
+const CHECKED='14 December 2026';
 const APPS=[
-{id:'takewell',name:'Takewell',c:'#2d7d6e',tag:'A simple, private medicine reminder.',plat:'Android',status:'Testing',
+{id:'takewell',name:'Takewell',c:'#2d7d6e',tag:'A simple, private medicine reminder.',plat:'Android',ver:'1.0 preview',status:'Testing',
  desc:'A private medicine reminder for your phone. Build a daily schedule by picking from a list of common UK medicines or adding your own, with weekday and weekend routine times and a guided setup. A Today checklist and on-phone reminders let you mark each dose as taken or snooze it, as-needed medicines are logged separately, and you can pause a medicine for a while. Refills track stock and days left, History shows what you have taken, and you can export your schedule to your calendar. Everything stays on the phone, encrypted, with medicine names hidden on the lock screen.',
+ now:'Preview builds are being tested ahead of a first Google Play release. The newest adds seven colour themes, including high contrast.',
  stack:['TypeScript','React Native','Expo','Android'],links:[]},
-{id:'parley',name:'Parley',c:'#7c8cff',tag:'Claude in conversation with another AI.',plat:'Windows',status:'In progress',
- desc:'Sets a Claude Code session talking with another AI model: a local one through LM Studio or llama-server, OpenAI\u2019s GPT or Google\u2019s Gemini. Approve each message as it goes, or run an unattended series overnight with a spending cap. Every session is logged in full, with cost estimates, transcript export and resume, and API keys kept in Windows Credential Manager.',
+{id:'parley',name:'Parley',c:'#7c8cff',tag:'Claude in conversation with another AI.',plat:'Windows',ver:'0.1',status:'In progress',
+ desc:'Sets a Claude Code session talking with another AI model: a local one through LM Studio or llama-server, OpenAI’s GPT or Google’s Gemini. Approve each message as it goes, or run an unattended series overnight with a spending cap. Self-talk sets a local model, or Claude, talking to itself as a baseline. Every session is logged in full, with cost estimates, transcript export and resume, and API keys kept in Windows Credential Manager.',
+ now:'Self-talk is the newest mode, alongside a theme menu and layouts that use the whole window.',
  stack:['C# / .NET 10','WPF','Claude Code','Local and hosted models'],links:[]},
-{id:'lab3d',name:'Ablation Lab 3D',c:'#F2A541',tag:'View, take apart and create 3D models.',plat:'Windows + browser',status:'Close to release',
- desc:'A 3D model viewer and maker. Orbit, explode and pull models apart part by part, change colours and finishes, and scan for parts that clip or float. Describe a brand new model, or a change to one, and Claude Code builds it, with earlier versions kept to restore. Import your own STL, OBJ and GLB files, and export to STL for 3D printing. Comes with fan-made concept graphics cards, drones and more.',
+{id:'lab3d',name:'Ablation Lab 3D',c:'#F2A541',tag:'View, take apart and create 3D models.',plat:'Windows + browser',ver:'2.24',status:'Close to release',
+ desc:'A 3D model viewer and maker. Orbit, explode and pull models apart part by part, switch them on to spin up fans and lights, ray trace, recolour, relabel and measure. Describe a brand new model, or a change to one, and Claude Code builds it, with earlier versions kept to restore. Import your own STL, OBJ and GLB files, export for 3D printing, and capture screenshots and short video clips. Comes with fan-made concept graphics cards, drones and more.',
+ now:'Version 2.24 has an installer and a portable copy, and is in final hand testing before it is shared.',
  stack:['C# / .NET 10','WPF + WebView2','three.js','WebGPU (experimental)'],links:[]},
-{id:'promorg',name:'Promorg',c:'#e0a43a',tag:'Every music promo, sorted into one list.',plat:'Windows',status:'Testing',
- desc:'For music channels, labels and radio shows. Promorg reads your mailboxes, sorts every email into Promos, Messages, Direct and Other, turns promos into one tidy list of releases and lets you track each one from new to uploaded. Nothing is ever deleted from your mailbox.',
- stack:['C# / .NET 10','WPF','Gmail and IMAP'],links:[]},
-{id:'stowdeck',name:'Stowdeck',c:'#d98a6a',tag:'Save and restore your Claude Code, terminal and dev server sessions.',plat:'Windows',status:'Released',
+{id:'promorg',name:'Promorg',c:'#e0a43a',tag:'Every music promo, sorted into one list.',plat:'Windows',ver:'1.3',status:'Released',
+ desc:'For music channels, labels and radio shows. Promorg reads your mailboxes, sorts every email into Promos, Messages, Direct and Other, and turns promos from FATdrop, Inflyte, Label Engine and other services into one tidy list of releases. Track each one from new to uploaded, with flags for dates that look wrong or details that are missing, plus your own notes and upload permissions. Nothing is ever deleted from your mailbox.',
+ now:'Version 1.3.1 is available to download. 1.3.2 is on the way, with a more compact list and a tooltip on every control.',
+ stack:['C# / .NET 10','WPF','Gmail and IMAP'],links:[['Download','https://github.com/geodnb/promorg-releases/releases/latest']]},
+{id:'stowdeck',name:'Stowdeck',c:'#d98a6a',tag:'Save and restore your Claude Code, terminal and dev server sessions.',plat:'Windows',ver:'2.0',status:'Released',
  desc:'See what is running now and what you worked on in the last 24 hours, 3, 7 or 30 days. Save your whole set of sessions as a snapshot and reopen them in one click, each resuming its conversation. A Terminals tab covers your other CLI agents and dev servers too.',
- stack:['C# / .NET','WPF','Claude Code plugin'],links:[['View on GitHub','https://github.com/Ablation-Lab/stowdeck']]}
+ now:'Version 2.0.0 is available to download. 2.2 is on the way, with search, light and dark mode, .NET 10 and an installer.',
+ stack:['C# / .NET','WPF','Claude Code plugin'],links:[['Download','https://github.com/Ablation-Lab/stowdeck/releases/latest'],['GitHub','https://github.com/Ablation-Lab/stowdeck']]}
+];
+const MORE=[
+{id:'airscope',name:'AirScope',ver:'1.2.1',status:'Released',tag:'A fast, read-only Wi-Fi analyser for Windows 10 and 11.',
+ pts:['Live signal graph, up to 10 readings a second','True channel widths and Wi-Fi 4 to 7 for every nearby network','Channel advisor that follows UK and EU rules'],
+ links:[['Download','https://github.com/geodnb/AirScope-Wifi/releases/latest'],['GitHub','https://github.com/geodnb/AirScope-Wifi']]},
+{id:'winscope',name:'WinScope',ver:'1.1',status:'Released',tag:'See what your Windows PC has really been doing.',
+ pts:['Two hours of performance history that names the busiest apps','Network use by app','Events in plain English, and storage cleanup that shows what it will remove'],
+ links:[['Download','https://github.com/geodnb/Winscope/releases/latest'],['GitHub','https://github.com/geodnb/Winscope']]},
+{id:'w11',name:'W11 Tweaker',ver:'1.0',status:'Released',tag:'71 Windows 11 tweaks, each explained and reversible.',
+ pts:['Every tweak labelled by how much evidence is behind it','Original settings saved first, with one-click restore','Warns about the trade-off before anything risky'],
+ links:[['Download','https://github.com/geodnb/W11-Tweaker/releases/latest'],['GitHub','https://github.com/geodnb/W11-Tweaker']]},
+{id:'photoscope',name:'PhotoScope',ver:'',status:'Source only',tag:'A fast photo viewer and manager for Windows 11.',
+ pts:['Stays smooth with libraries of 10,000 photos or more','Favourites, ratings, tags and playlists','Never changes your originals without asking'],
+ links:[['GitHub','https://github.com/geodnb/photoscope']]}
 ];
 const SKILLS=[
 {g:'Review councils',items:[
  ['Council Dial Lite','sk_dlite','','Runs a review council of read-only subagents set up your way: specialised or generalist reviewers, a judge with an appeal, a pooled list or a majority vote. Every run is logged so you can compare council types.','https://github.com/Ablation-Lab/council-dial-lite'],
  ['Council Dial','sk_dial','','The full edition, with a local book-keeping script that fills in the briefs, checks the counts and keeps the review log.','https://github.com/Ablation-Lab/council-dial']]},
 {g:'Focus and research',items:[
- ['Tangent Jar','sk_jar','','Keeps a focus session on track: side questions get parked for later, with three tangent tokens per session.','https://github.com/Ablation-Lab/tangent-jar'],
- ['Bench Diary','sk_bench','','Logs the notes, decisions and experiment ideas you mention into the right research doc, with a one-line undo.','https://github.com/Ablation-Lab/bench-diary'],
- ['Peekstop','sk_peek','','Keeps blind research blind: Claude checks a file’s label before reading it and stops if it is not blind-safe.','https://github.com/Ablation-Lab/peekstop'],
+ ['Tangent Jar','sk_jar','Plugin directory','Keeps a focus session on track: side questions get parked for later, with three tangent tokens per session.','https://github.com/Ablation-Lab/tangent-jar'],
+ ['Bench Diary','sk_bench','Plugin directory','Logs the notes, decisions and experiment ideas you mention into the right research doc, with a one-line undo.','https://github.com/Ablation-Lab/bench-diary'],
+ ['Peekstop','sk_peek','Not public yet','Keeps blind research blind: Claude checks a file’s label before reading it and stops if it is not blind-safe.',''],
  ['Stowdeck','sk_stow','','Lets Claude list your sessions, save a snapshot and open the Stowdeck app.','https://github.com/Ablation-Lab/stowdeck']]},
 {g:'Building and shipping',items:[
  ['Seaready','sk_sea','','Checks a plugin repo before you submit it to the directory, then drafts your answers for the submission form.','https://github.com/Ablation-Lab/seaready'],
@@ -280,12 +329,12 @@ const SKILLS=[
  ['TrailSign','sk_trail','In progress','Shows new users what Claude can do: one command, a menu of goals and short cards linking to Anthropic’s pages.','']]},
 {g:'Media and capture',items:[
  ['Cutproof','sk_cut','','Turns a video into a review pack Claude can check without watching it: frames, on-screen text, narration and audio problems, each with a timestamp.','https://github.com/Ablation-Lab/video-review-tool'],
- ['SnipDrop','sk_snip','','A Windows tray snipping tool that saves snips to a Claude inbox, with a /snip skill to read the latest ones.','']]}
+ ['SnipDrop','sk_snip','Not public yet','A Windows tray snipping tool that saves snips to a Claude inbox, with a /snip skill to read the latest ones.','']]}
 ];
 const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const stage=document.getElementById('stage'),dots=document.getElementById('dots'),detail=document.getElementById('detail');
 const N=APPS.length;let act=2;
-stage.innerHTML=APPS.map((a,i)=>`<button class="card" data-i="${i}" style="--c:${a.c};--s:${ST[a.status]}"><div class="em"><img src="${IMG[a.id]}" alt="" draggable="false"></div><div class="cb"><h3>${esc(a.name)}</h3><p>${esc(a.tag)}</p><span class="plat">${esc(a.plat)}</span><span class="pill"><i></i>${esc(a.status)}</span></div></button>`).join('');
+stage.innerHTML=APPS.map((a,i)=>`<button class="card" data-i="${i}" style="--c:${a.c};--s:${ST[a.status]}"><div class="em"><img src="${IMG[a.id]}" alt="" draggable="false"></div><div class="cb"><h3>${esc(a.name)}</h3><p>${esc(a.tag)}</p><span class="plat">${esc(a.plat)} · v${esc(a.ver)}</span><span class="pill"><i></i>${esc(a.status)}</span></div></button>`).join('');
 dots.innerHTML=APPS.map((a,i)=>`<button data-i="${i}" style="--s:${ST[a.status]}" aria-label="Show ${esc(a.name)}"></button>`).join('');
 const cards=[...stage.children];
 const SC=[1.1,.9,.8];
@@ -309,7 +358,7 @@ function layout(){
 }
 function show(){
   const a=APPS[act];
-  detail.innerHTML=`<div><h3 class="dh">${esc(a.name)} <span class="pill" style="--s:${ST[a.status]}"><i></i>${esc(a.status)}</span></h3><p>${esc(a.desc)}</p></div><div><p class="bw">Built with</p><div class="tags">${a.stack.map(t=>`<span>${esc(t)}</span>`).join('')}</div>${a.links.length?a.links.map(([t,u])=>`<a class="btn" href="${esc(u)}">${esc(t)} &#8599;</a>`).join(''):`<a class="btn ghost" href="https://www.youtube.com/@AblationLab">Follow progress</a>`}</div>`;
+  detail.innerHTML=`<div><h3 class="dh">${esc(a.name)} <span class="pill" style="--s:${ST[a.status]}"><i></i>${esc(a.status)}</span></h3><p>${esc(a.desc)}</p></div><div><p class="bw">Built with</p><div class="tags">${a.stack.map(t=>`<span>${esc(t)}</span>`).join('')}</div><p class="now"><b>Where it is now</b>${esc(a.now)}</p>${a.links.length?`<div class="acts">${a.links.map(([t,u],n)=>`<a class="btn${n?' ghost':''}" href="${esc(u)}">${esc(t)} &#8599;</a>`).join('')}</div>`:`<a class="btn ghost" href="https://www.youtube.com/@AblationLab">Follow progress</a>`}</div>`;
   document.getElementById('live').textContent=`${a.name}, ${a.status}`;
 }
 function go(i){act=(i+N)%N;layout();show()}
@@ -331,14 +380,17 @@ stage.addEventListener('pointermove',e=>{
   c.querySelector('.em img').style.transform=`translate(${px*10}px,${py*10}px)`;
 });
 go(act);
+document.getElementById('more').innerHTML=MORE.map(a=>`<article class="mc" style="--s:${ST[a.status]}"><div class="mh"><img src="${IMG[a.id]}" alt="" width="40" height="40" loading="lazy"><div><h3>${esc(a.name)}</h3><span class="pill"><i></i>${esc(a.status)}${a.ver?' \u00b7 v'+esc(a.ver):''}</span></div></div><p>${esc(a.tag)}</p><ul>${a.pts.map(t=>`<li>${esc(t)}</li>`).join('')}</ul><div class="acts">${a.links.map(([t,u],n)=>`<a class="btn${n||a.links.length<2?' ghost':''}" href="${esc(u)}">${esc(t)} &#8599;</a>`).join('')}</div></article>`).join('');
+document.getElementById('checked').textContent='Statuses checked '+CHECKED;
 const seg=document.getElementById('seg'),thumb=seg.querySelector('.thumb'),tabs=[...seg.querySelectorAll('a')];
 let lock=0;
 function mark(id){tabs.forEach(t=>{const on=t.dataset.t===id;t.setAttribute('aria-current',on);if(on){const r=t.getBoundingClientRect(),p=seg.getBoundingClientRect();thumb.style.width=r.width+'px';thumb.style.transform=`translateX(${r.left-p.left-seg.clientLeft}px)`}})}
 function spy(){if(Date.now()<lock)return;let cur='apps';for(const t of tabs){const el=document.getElementById(t.dataset.t);if(el.getBoundingClientRect().top<window.innerHeight*.45)cur=t.dataset.t}
  if(window.innerHeight+window.scrollY>=document.documentElement.scrollHeight-4)cur='research';mark(cur)}
-seg.addEventListener('click',e=>{const t=e.target.closest('a');if(!t)return;e.preventDefault();mark(t.dataset.t);lock=Date.now()+2500;
+seg.addEventListener('click',e=>{const t=e.target.closest('a');if(!t)return;e.preventDefault();mark(t.dataset.t);lock=Date.now()+2500;seg.classList.add('awake');clearTimeout(wake);wake=setTimeout(()=>seg.classList.remove('awake'),1800);
  document.getElementById(t.dataset.t).scrollIntoView({behavior:still?'auto':'smooth',block:'start'})});
-addEventListener('scroll',spy,{passive:true});addEventListener('scrollend',()=>{lock=0;spy()});const sro=new ResizeObserver(spy);sro.observe(seg);spy();
+let wake=0;const stick=()=>seg.classList.toggle('stuck',seg.getBoundingClientRect().top<=11&&scrollY>40);
+addEventListener('scroll',()=>{stick();spy()},{passive:true});addEventListener('scrollend',()=>{lock=0;spy()});const sro=new ResizeObserver(spy);sro.observe(seg);spy();
 const cols=document.getElementById('cols'),q=document.getElementById('q'),none=document.getElementById('none');
 function renderSkills(){
   const f=q.value.trim().toLowerCase();let n=0;
