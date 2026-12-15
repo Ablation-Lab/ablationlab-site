@@ -157,6 +157,21 @@ nav a{line-height:20px}
 .seg.stuck:hover,.seg.stuck:focus-within,.seg.stuck.awake{opacity:1;background:color-mix(in srgb,var(--card) 96%,transparent);backdrop-filter:blur(12px);-webkit-backdrop-filter:blur(12px)}
 @media(max-width:1100px){.mgrid{grid-template-columns:repeat(2,minmax(0,1fr))}}
 @media(max-width:560px){.mgrid{grid-template-columns:minmax(0,1fr)}}
+.shots{grid-column:1/-1;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;margin-top:6px;padding-top:18px;border-top:1px solid var(--line)}
+.shot{display:block;padding:0;border:0;background:none;color:var(--mute);font:inherit;font-size:13px;text-align:left;cursor:zoom-in;border-radius:10px}
+.shot:first-child{grid-column:1/-1}
+.shot img{display:block;width:100%;height:auto;border-radius:9px;box-shadow:0 10px 26px -16px rgba(0,0,0,.7);transition:transform .2s}
+.shot:hover img{transform:translateY(-2px)}
+.shot span{display:block;margin-top:6px}
+.shot:not(:first-child) img{aspect-ratio:1186/420;object-fit:cover;object-position:top left}
+.shotnote{grid-column:1/-1;margin:2px 0 0!important;font-size:13px}
+#lb{border:0;padding:0;background:none;max-width:min(96vw,1240px);width:max-content;color:#f1efe9;overflow:visible}
+#lb::backdrop{background:rgba(6,7,9,.82)}
+#lb img{display:block;max-width:min(96vw,1240px);max-height:78vh;width:auto;height:auto;border-radius:10px;box-shadow:0 30px 80px -20px #000}
+.lbbar{display:flex;align-items:center;justify-content:center;gap:14px;margin-top:12px}.lbbar p{margin:0;font-size:15px;text-align:center;max-width:60ch}
+.lbbar .arrow{flex:none}
+.lbx{position:absolute;right:0;top:-48px;width:40px;height:40px;border-radius:50%;border:1px solid #3a3d44;background:#17191d;color:#f1efe9;font-size:15px;cursor:pointer}
+@media(max-width:560px){.shots{grid-template-columns:repeat(2,minmax(0,1fr))}.shot:last-of-type{display:none}}
 footer{padding:28px max(5vw,16px);border-top:1px solid var(--line);color:var(--mute);font-size:14px}.fin{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap}
 @media(max-width:900px){.cols{grid-template-columns:repeat(2,minmax(0,1fr))}.col:nth-child(3){border-left:0;padding-left:0}.detail{grid-template-columns:minmax(0,1fr);gap:8px}}
 @media(max-width:560px){.cols{grid-template-columns:minmax(0,1fr)}.col{border-left:0;padding-left:0}header{justify-content:center;padding-block:8px}.hero p{font-size:16px}}
@@ -265,6 +280,12 @@ footer{padding:28px max(5vw,16px);border-top:1px solid var(--line);color:var(--m
 </section>
 </main>
 
+<dialog id="lb" aria-label="Screenshot">
+  <button class="lbx" id="lbclose" type="button" aria-label="Close">&#10005;</button>
+  <img id="lbimg" alt="">
+  <div class="lbbar"><button class="arrow" id="lbprev" type="button" aria-label="Previous screenshot">&#8592;</button><p id="lbcap"></p><button class="arrow" id="lbnext" type="button" aria-label="Next screenshot">&#8594;</button></div>
+</dialog>
+
 <footer>
   <div class="wrap fin">
   <span>Research by George, Ablation Lab. Independent and not affiliated with Anthropic.</span>
@@ -294,10 +315,11 @@ const APPS=[
  desc:'For music channels, labels and radio shows. Promorg reads your mailboxes, sorts every email into Promos, Messages, Direct and Other, and turns promos from FATdrop, Inflyte, Label Engine and other services into one tidy list of releases. Track each one from new to uploaded, with flags for dates that look wrong or details that are missing, plus your own notes and upload permissions. Nothing is ever deleted from your mailbox.',
  now:'Version 1.3.1 is available to download. 1.3.2 is on the way, with a more compact list and a tooltip on every control.',
  stack:['C# / .NET 10','WPF','Gmail and IMAP'],links:[['Download','https://github.com/geodnb/promorg-releases/releases/latest']]},
-{id:'stowdeck',name:'Stowdeck',c:'#d98a6a',tag:'Save and restore your Claude Code, terminal and dev server sessions.',plat:'Windows',ver:'2.0',status:'Released',
- desc:'See what is running now and what you worked on in the last 24 hours, 3, 7 or 30 days. Save your whole set of sessions as a snapshot and reopen them in one click, each resuming its conversation. A Terminals tab covers your other CLI agents and dev servers too.',
- now:'Version 2.0.0 is available to download. 2.2 is on the way, with search, light and dark mode, .NET 10 and an installer.',
- stack:['C# / .NET','WPF','Claude Code plugin'],links:[['Download','https://github.com/Ablation-Lab/stowdeck/releases/latest'],['GitHub','https://github.com/Ablation-Lab/stowdeck']]}
+{id:'stowdeck',name:'Stowdeck',c:'#d98a6a',tag:'Save and restore your Claude Code, terminal and dev server sessions.',plat:'Windows',ver:'2.2',status:'Released',
+ desc:'See every Claude Code session that is running now, and what you worked on in the last 24 hours to 30 days, with search across both lists. Save your whole set of sessions as a snapshot and restore them in one click, each resuming its conversation in a PowerShell window or Windows Terminal tab. A Terminals tab covers your other CLI agents and dev servers, a Tools button opens each project\u2019s folder, editor or GitHub page, and a badge marks uncommitted work. Light and dark mode.',
+ shots:[['/assets/screens/stowdeck-snapshots.png','Snapshots: save a set of sessions and restore them all in one click',1186,576],['/assets/screens/stowdeck-recent.png','Recent, in light mode: tick past sessions to reopen them',1186,652],['/assets/screens/stowdeck-search.png','Search the running sessions as you type',1180,333],['/assets/screens/stowdeck-terminals.png','Terminals: other agents and dev servers can go in a snapshot too',1186,296]],
+ now:'Version 2.2.0 is available to download as an installer, a portable zip or a single exe. It adds search, light and dark mode and .NET 10.',
+ stack:['C# / .NET 10','WPF','Claude Code plugin'],links:[['Download','https://github.com/Ablation-Lab/stowdeck/releases/latest'],['GitHub','https://github.com/Ablation-Lab/stowdeck']]}
 ];
 const MORE=[
 {id:'airscope',name:'AirScope',ver:'1.2.1',status:'Released',tag:'A fast, read-only Wi-Fi analyser for Windows 10 and 11.',
@@ -358,7 +380,7 @@ function layout(){
 }
 function show(){
   const a=APPS[act];
-  detail.innerHTML=`<div><h3 class="dh">${esc(a.name)} <span class="pill" style="--s:${ST[a.status]}"><i></i>${esc(a.status)}</span></h3><p>${esc(a.desc)}</p></div><div><p class="bw">Built with</p><div class="tags">${a.stack.map(t=>`<span>${esc(t)}</span>`).join('')}</div><p class="now"><b>Where it is now</b>${esc(a.now)}</p>${a.links.length?`<div class="acts">${a.links.map(([t,u],n)=>`<a class="btn${n?' ghost':''}" href="${esc(u)}">${esc(t)} &#8599;</a>`).join('')}</div>`:`<a class="btn ghost" href="https://www.youtube.com/@AblationLab">Follow progress</a>`}</div>`;
+  detail.innerHTML=`<div><h3 class="dh">${esc(a.name)} <span class="pill" style="--s:${ST[a.status]}"><i></i>${esc(a.status)}</span></h3><p>${esc(a.desc)}</p></div><div><p class="bw">Built with</p><div class="tags">${a.stack.map(t=>`<span>${esc(t)}</span>`).join('')}</div><p class="now"><b>Where it is now</b>${esc(a.now)}</p>${a.links.length?`<div class="acts">${a.links.map(([t,u],n)=>`<a class="btn${n?' ghost':''}" href="${esc(u)}">${esc(t)} &#8599;</a>`).join('')}</div>`:`<a class="btn ghost" href="https://www.youtube.com/@AblationLab">Follow progress</a>`}</div>${a.shots?`<div class="shots">${a.shots.map(([u,c,w,h],n)=>`<button class="shot" type="button" data-n="${n}"><img src="${u}" alt="${esc(c)}" width="${w}" height="${h}" loading="lazy"><span>${esc(c.split(':')[0])}</span></button>`).join('')}<p class="shotnote">Click a screenshot to enlarge it. The sessions shown are made-up examples.</p></div>`:''}`;
   document.getElementById('live').textContent=`${a.name}, ${a.status}`;
 }
 function go(i){act=(i+N)%N;layout();show()}
@@ -366,7 +388,12 @@ stage.addEventListener('click',e=>{if(Date.now()-swiped<350)return;const c=e.tar
 dots.addEventListener('click',e=>{const b=e.target.closest('button');if(b)go(+b.dataset.i)});
 document.getElementById('prev').onclick=()=>go(act-1);
 document.getElementById('next').onclick=()=>go(act+1);
-document.addEventListener('keydown',e=>{if(e.target.matches('input')||e.altKey||e.ctrlKey||e.metaKey||e.shiftKey)return;if(e.key==='ArrowLeft')go(act-1);if(e.key==='ArrowRight')go(act+1)});
+const lb=document.getElementById('lb'),lbimg=document.getElementById('lbimg'),lbcap=document.getElementById('lbcap');let lbn=0;
+function lbshow(n){const sh=APPS[act].shots;lbn=(n+sh.length)%sh.length;const [u,c,w,h]=sh[lbn];lbimg.src=u;lbimg.alt=c;lbimg.width=w;lbimg.height=h;lbcap.textContent=c}
+detail.addEventListener('click',e=>{const b=e.target.closest('.shot');if(!b)return;lbshow(+b.dataset.n);if(lb.showModal)lb.showModal();else lb.setAttribute('open','')});
+document.getElementById('lbclose').onclick=()=>lb.close();document.getElementById('lbprev').onclick=()=>lbshow(lbn-1);document.getElementById('lbnext').onclick=()=>lbshow(lbn+1);
+lb.addEventListener('click',e=>{if(e.target===lb)lb.close()});
+document.addEventListener('keydown',e=>{if(e.target.matches('input')||e.altKey||e.ctrlKey||e.metaKey||e.shiftKey)return;if(lb.open){if(e.key==='ArrowLeft')lbshow(lbn-1);if(e.key==='ArrowRight')lbshow(lbn+1);return}if(e.key==='ArrowLeft')go(act-1);if(e.key==='ArrowRight')go(act+1)});
 let sx=null;
 stage.addEventListener('pointerdown',e=>{sx=e.clientX});
 let swiped=0;stage.addEventListener('pointerup',e=>{if(sx===null)return;const d=e.clientX-sx;sx=null;if(Math.abs(d)>45){swiped=Date.now();go(act+(d<0?1:-1))}});
