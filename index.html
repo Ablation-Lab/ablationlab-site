@@ -142,6 +142,7 @@ nav a{line-height:20px}
 .now{margin:0 0 14px!important;padding:12px 14px;border-radius:12px;background:var(--bg2);font-size:15px;color:var(--ink)!important}
 .now b{display:block;font:500 12.5px/1.3 'JetBrains Mono',ui-monospace,monospace;color:var(--teal);margin-bottom:4px}
 .acts{display:flex;flex-wrap:wrap;gap:8px}
+.dlnote{grid-column:1/-1;margin:0!important;padding-top:16px;border-top:1px solid var(--line);font-size:13.5px!important;line-height:1.5;color:var(--mute)}.dlnote b{color:var(--ink);font-weight:600}
 .checked{text-align:center;color:var(--mute);font-size:13px;margin:12px 0 0}
 .moreapps{padding-block:clamp(22px,3vw,40px);border-top:1px solid var(--line)}
 .mo-head{margin-bottom:14px}.mo-head h2{font-size:clamp(19px,2vw,23px);line-height:1.2;margin:0 0 2px}.mo-head p{margin:0;color:var(--mute);font-size:14.5px;max-width:64ch}
@@ -307,10 +308,11 @@ const APPS=[
  desc:'Sets a Claude Code session talking with another AI model: a local one through LM Studio or llama-server, OpenAI’s GPT or Google’s Gemini. Approve each message as it goes, or run an unattended series overnight with a spending cap. Self-talk sets a local model, or Claude, talking to itself as a baseline. Every session is logged in full, with cost estimates, transcript export and resume, and API keys kept in Windows Credential Manager.',
  now:'Self-talk is the newest mode, alongside a theme menu and layouts that use the whole window.',
  stack:['C# / .NET 10','WPF','Claude Code','Local and hosted models'],links:[]},
-{id:'lab3d',name:'Ablation Lab 3D',c:'#F2A541',tag:'View, take apart and create 3D models.',plat:'Windows + browser',ver:'2.24',status:'Close to release',
+{id:'lab3d',name:'Ablation Lab 3D',c:'#F2A541',tag:'View, take apart and create 3D models.',plat:'Windows',ver:'2.24',status:'Released',
  desc:'A 3D model viewer and maker. Orbit, explode and pull models apart part by part, switch them on to spin up fans and lights, ray trace, recolour, relabel and measure. Describe a brand new model, or a change to one, and Claude Code builds it, with earlier versions kept to restore. Import your own STL, OBJ and GLB files, export for 3D printing, and capture screenshots and short video clips. Comes with fan-made concept graphics cards, drones and more.',
- now:'Version 2.24 has an installer and a portable copy, and is in final hand testing before it is shared.',
- stack:['C# / .NET 10','WPF + WebView2','three.js','WebGPU (experimental)'],links:[]},
+ now:'Version 2.24.1 is free to download. Making or changing a model uses your own Claude Code; everything else works without it.',
+ note:['Seeing a Windows warning?','Neither download is code-signed, Windows’ way of certifying who made an app, so you may see “Windows protected your PC”. Choose More info, then Run anyway. Both files have been tested and checked, and their checksums are on GitHub so you can confirm yours matches. If the installer is blocked with no Run anyway button, try the portable zip.'],
+ stack:['C# / .NET 10','WPF + WebView2','three.js','WebGPU (experimental)'],links:[['Installer','https://github.com/Ablation-Lab/ablation-lab-3d/releases/download/v2.24.1/AblationLab3D-2.24.1-setup.exe'],['Portable zip','https://github.com/Ablation-Lab/ablation-lab-3d/releases/download/v2.24.1/AblationLab3D-2.24.1-portable.zip'],['GitHub','https://github.com/Ablation-Lab/ablation-lab-3d']]},
 {id:'promorg',name:'Promorg',c:'#e0a43a',tag:'Every music promo, sorted into one list.',plat:'Windows',ver:'1.3',status:'Released',
  desc:'For music channels, labels and radio shows. Promorg reads your mailboxes, sorts every email into Promos, Messages, Direct and Other, and turns promos from FATdrop, Inflyte, Label Engine and other services into one tidy list of releases. Track each one from new to uploaded, with flags for dates that look wrong or details that are missing, plus your own notes and upload permissions. Nothing is ever deleted from your mailbox.',
  now:'Version 1.3.1 is available to download. 1.3.2 is on the way, with a more compact list and a tooltip on every control.',
@@ -380,7 +382,7 @@ function layout(){
 }
 function show(){
   const a=APPS[act];
-  detail.innerHTML=`<div><h3 class="dh">${esc(a.name)} <span class="pill" style="--s:${ST[a.status]}"><i></i>${esc(a.status)}</span></h3><p>${esc(a.desc)}</p></div><div><p class="bw">Built with</p><div class="tags">${a.stack.map(t=>`<span>${esc(t)}</span>`).join('')}</div><p class="now"><b>Where it is now</b>${esc(a.now)}</p>${a.links.length?`<div class="acts">${a.links.map(([t,u],n)=>`<a class="btn${n?' ghost':''}" href="${esc(u)}">${esc(t)} &#8599;</a>`).join('')}</div>`:`<a class="btn ghost" href="https://www.youtube.com/@AblationLab">Follow progress</a>`}</div>${a.shots?`<div class="shots">${a.shots.map(([u,c,w,h],n)=>`<button class="shot" type="button" data-n="${n}"><img src="${u}" alt="${esc(c)}" width="${w}" height="${h}" loading="lazy"><span>${esc(c.split(':')[0])}</span></button>`).join('')}<p class="shotnote">Click a screenshot to enlarge it. The sessions shown are made-up examples.</p></div>`:''}`;
+  detail.innerHTML=`<div><h3 class="dh">${esc(a.name)} <span class="pill" style="--s:${ST[a.status]}"><i></i>${esc(a.status)}</span></h3><p>${esc(a.desc)}</p></div><div><p class="bw">Built with</p><div class="tags">${a.stack.map(t=>`<span>${esc(t)}</span>`).join('')}</div><p class="now"><b>Where it is now</b>${esc(a.now)}</p>${a.links.length?`<div class="acts">${a.links.map(([t,u],n)=>`<a class="btn${n?' ghost':''}" href="${esc(u)}">${esc(t)} &#8599;</a>`).join('')}</div>`:`<a class="btn ghost" href="https://www.youtube.com/@AblationLab">Follow progress</a>`}</div>${a.note?`<p class="dlnote"><b>${esc(a.note[0])}</b> ${esc(a.note[1])}</p>`:''}${a.shots?`<div class="shots">${a.shots.map(([u,c,w,h],n)=>`<button class="shot" type="button" data-n="${n}"><img src="${u}" alt="${esc(c)}" width="${w}" height="${h}" loading="lazy"><span>${esc(c.split(':')[0])}</span></button>`).join('')}<p class="shotnote">Click a screenshot to enlarge it. The sessions shown are made-up examples.</p></div>`:''}`;
   document.getElementById('live').textContent=`${a.name}, ${a.status}`;
 }
 function go(i){act=(i+N)%N;layout();show()}
