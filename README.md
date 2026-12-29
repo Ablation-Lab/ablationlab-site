@@ -6,7 +6,7 @@ The Ablation Lab website: static pages, plain HTML, CSS and a little JavaScript,
 - `classic/index.html`: the previous single-page site, kept at ablationlab.org/classic/. No JavaScript; styles in a `<style>` block in its `<head>`.
 - `councils/index.html`: the Evolving Review Councils overview page.
 - `domains/index.html`: the domain enquiries page.
-- `assets/`: logo, icons (app and skill icons in `assets/icons/`), Open Graph image and self-hosted fonts (Inter and JetBrains Mono, both under the SIL Open Font License; licences in `assets/fonts/`).
+- `assets/`: logo, icons (app and skill icons in `assets/icons/`), Open Graph images (`og-image.png` for the site, `og-councils.png` for the councils page) and self-hosted fonts (Inter and JetBrains Mono, both under the SIL Open Font License; licences in `assets/fonts/`).
 - `_source/`: the Open Graph image's source and render script. GitHub Pages' Jekyll build skips folders starting with `_`, so it isn't published.
 - `CNAME`: the custom domain.
 
