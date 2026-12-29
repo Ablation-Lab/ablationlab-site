@@ -1,0 +1,15 @@
+{
+  "version": "2.27.1",
+  "url": "https://github.com/Ablation-Lab/ablation-lab-3d/releases/tag/v2.27.1",
+  "released": "2026-12-29",
+  "files": [
+    {
+      "name": "AblationLab3D-2.27.1-setup.exe",
+      "sha256": "3FB72AB034E3DF8636BC550F183C350FB159037E10DEB32078C2CAE60AED6CFC"
+    },
+    {
+      "name": "AblationLab3D-2.27.1-portable.zip",
+      "sha256": "EAE5DD083484768CACAC6948663700C26B63D9777F28B30833ECD24E3FD3EC02"
+    }
+  ]
+}
