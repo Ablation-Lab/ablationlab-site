@@ -80,11 +80,14 @@ transition:transform .55s cubic-bezier(.2,.8,.2,1),opacity .4s,box-shadow .4s,fi
 .dots button{width:44px;height:44px;border:0;background:none;cursor:pointer;display:grid;place-items:center;padding:0}
 .dots button::after{content:"";width:10px;height:10px;border-radius:50%;background:color-mix(in srgb,var(--s) 45%,var(--line));transition:.3s}
 .dots button[aria-current=true]::after{background:var(--s);width:26px;border-radius:6px}
-.detail{text-align:left;max-width:860px;margin:26px auto 0;display:grid;grid-template-columns:minmax(0,1.6fr) minmax(0,1fr);gap:28px;padding:24px 26px;border:1px solid var(--line);border-radius:18px;background:var(--card)}
-.detail h3{margin:0 0 8px;font-size:24px;line-height:1.15}
-.detail p{margin:0 0 10px;color:var(--mute)}
+.detail{text-align:left;max-width:1120px;margin:26px auto 0;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.2fr);gap:18px 28px;padding:22px 26px;border:1px solid var(--line);border-radius:18px;background:var(--card)}
+.detail.noshots{grid-template-columns:minmax(0,1.6fr) minmax(0,1fr)}
+.dtop{grid-column:1/-1;display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:12px 20px}
+.dtext,.dside{display:flex;flex-direction:column;gap:14px}
+.detail h3{margin:0;font-size:24px;line-height:1.15}
+.detail p{margin:0;color:var(--mute)}
 .detail .bw{margin:0 0 8px;font:500 13px/1.3 'JetBrains Mono',ui-monospace,monospace;color:var(--teal)}
-.tags{display:flex;flex-wrap:wrap;gap:6px;margin-bottom:14px}
+.tags{display:flex;flex-wrap:wrap;gap:6px}
 .tags span{font-size:13px;padding:5px 9px;border-radius:8px;background:var(--bg2);white-space:nowrap}
 .btn{display:inline-flex;align-items:center;gap:8px;min-height:44px;padding:0 16px;border-radius:12px;background:var(--or);color:#1a1103;font-weight:600;text-decoration:none;font-size:15px}
 .btn.ghost{background:none;border:1px solid var(--line);color:var(--ink)}
@@ -139,10 +142,10 @@ nav a{line-height:20px}
 .install code{word-break:normal;overflow-wrap:normal}
 @media(max-width:900px){.cols{display:block;columns:2;column-gap:0}.col{break-inside:avoid;border-left:0;padding:18px 18px 8px 0}}
 @media(max-width:560px){.cols{columns:1}.col{padding-right:0}.install code{font-size:13.5px}}
-.now{margin:0 0 14px!important;padding:12px 14px;border-radius:12px;background:var(--bg2);font-size:15px;color:var(--ink)!important}
+.now{padding:12px 14px;border-radius:12px;background:var(--bg2);font-size:15px;color:var(--ink)!important}
 .now b{display:block;font:500 12.5px/1.3 'JetBrains Mono',ui-monospace,monospace;color:var(--teal);margin-bottom:4px}
 .acts{display:flex;flex-wrap:wrap;gap:8px}
-.dlnote{grid-column:1/-1;margin:0!important;padding-top:16px;border-top:1px solid var(--line);font-size:13.5px!important;line-height:1.5;color:var(--mute)}.dlnote b{color:var(--ink);font-weight:600}
+.dlnote{grid-column:1/-1;padding-top:12px;border-top:1px solid var(--line);font-size:13.5px;line-height:1.5}.dlnote summary{width:fit-content;padding-block:4px;color:var(--ink);font-weight:600;cursor:pointer}.dlnote p{margin-top:4px;max-width:92ch}
 .checked{text-align:center;color:var(--mute);font-size:13px;margin:12px 0 0}
 .moreapps{padding-block:clamp(22px,3vw,40px);border-top:1px solid var(--line)}
 .mo-head{margin-bottom:14px}.mo-head h2{font-size:clamp(19px,2vw,23px);line-height:1.2;margin:0 0 2px}.mo-head p{margin:0;color:var(--mute);font-size:14.5px;max-width:64ch}
@@ -158,24 +161,25 @@ nav a{line-height:20px}
 .seg.stuck:hover,.seg.stuck:focus-within,.seg.stuck.awake{opacity:1;background:color-mix(in srgb,var(--card) 96%,transparent);backdrop-filter:blur(12px);-webkit-backdrop-filter:blur(12px)}
 @media(max-width:1100px){.mgrid{grid-template-columns:repeat(2,minmax(0,1fr))}}
 @media(max-width:560px){.mgrid{grid-template-columns:minmax(0,1fr)}}
-.shots{grid-column:1/-1;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;margin-top:6px;padding-top:18px;border-top:1px solid var(--line)}
+.shots{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));grid-template-rows:1fr auto auto;align-items:start;gap:10px}
 .shot{display:block;padding:0;border:0;background:none;color:var(--mute);font:inherit;font-size:13px;text-align:left;cursor:zoom-in;border-radius:10px}
-.shot:first-child{grid-column:1/-1}
-.shot img{display:block;width:100%;height:auto;border-radius:9px;box-shadow:0 10px 26px -16px rgba(0,0,0,.7);transition:transform .2s}
+.shot img{display:block;width:100%;height:auto;aspect-ratio:16/9;object-fit:cover;object-position:top left;border-radius:9px;box-shadow:0 10px 26px -16px rgba(0,0,0,.7);transition:transform .2s}
 .shot:hover img{transform:translateY(-2px)}
 .shot span{display:block;margin-top:6px}
-.shot:not(:first-child) img{aspect-ratio:1186/420;object-fit:cover;object-position:top left}
-.shotnote{grid-column:1/-1;order:-1;margin:0 0 2px!important;font-size:13.5px}.shotnote b{color:var(--ink);font-weight:600}
+/* the main picture grows to the height of the text beside it, so neither column leaves a gap; --r is its own height as a % of its width */
+.shot:first-child{grid-column:1/-1;align-self:stretch;position:relative}.shot:first-child::before{content:"";display:block;padding-top:min(var(--r)*1%,42%)}
+.shot:first-child img{position:absolute;inset:0;height:100%;aspect-ratio:auto}
+.shotnote{grid-column:1/-1;font-size:13.5px;line-height:1.5}.shotnote b{color:var(--ink);font-weight:600}
 #lb{border:0;padding:0;background:none;max-width:min(96vw,1240px);width:max-content;color:#f1efe9;overflow:visible}
 #lb::backdrop{background:rgba(6,7,9,.82)}
 #lb img{display:block;max-width:min(96vw,1240px);max-height:78vh;width:auto;height:auto;border-radius:10px;box-shadow:0 30px 80px -20px #000}
 .lbbar{display:flex;align-items:center;justify-content:center;gap:14px;margin-top:12px}.lbbar p{margin:0;font-size:15px;text-align:center;max-width:60ch}
 .lbbar .arrow{flex:none}
 .lbx{position:absolute;right:0;top:-48px;width:40px;height:40px;border-radius:50%;border:1px solid #3a3d44;background:#17191d;color:#f1efe9;font-size:15px;cursor:pointer}
-@media(max-width:560px){.shots{grid-template-columns:repeat(2,minmax(0,1fr))}.shot:last-of-type:nth-child(even){display:none}}
 footer{padding:28px max(5vw,16px);border-top:1px solid var(--line);color:var(--mute);font-size:14px}.fin{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap}
-@media(max-width:900px){.cols{grid-template-columns:repeat(2,minmax(0,1fr))}.col:nth-child(3){border-left:0;padding-left:0}.detail{grid-template-columns:minmax(0,1fr);gap:8px}}
-@media(max-width:560px){.cols{grid-template-columns:minmax(0,1fr)}.col{border-left:0;padding-left:0}header{justify-content:center;padding-block:8px}.hero p{font-size:16px}}
+@media(max-width:900px){.cols{grid-template-columns:repeat(2,minmax(0,1fr))}.col:nth-child(3){border-left:0;padding-left:0}}
+@media(max-width:1180px){.detail,.detail.noshots{grid-template-columns:minmax(0,1fr);max-width:760px;gap:16px}.shot:first-child::before{padding-top:min(var(--r)*1%,60%)}}
+@media(max-width:560px){.cols{grid-template-columns:minmax(0,1fr)}.col{border-left:0;padding-left:0}header{justify-content:center;padding-block:8px}.hero p{font-size:16px}.detail{padding:18px}.dtop .acts{gap:6px}.dtop .btn{padding:0 10px;font-size:14px;gap:5px}.shots{gap:8px}.shot{font-size:12px}}
 @media(prefers-reduced-motion:reduce){.seg .thumb,.seg a,.card,.dots button::after{transition:none}html{scroll-behavior:auto}}
 </style>
 </head>
@@ -385,9 +389,13 @@ function layout(){
   [...dots.children].forEach((d,i)=>d.setAttribute('aria-current',i===act));
   document.documentElement.style.setProperty('--act',ST[APPS[act].status]);
 }
+const SHOWN=4;
 function show(){
   const a=APPS[act];
-  detail.innerHTML=`<div><h3 class="dh">${esc(a.name)} <span class="pill" style="--s:${ST[a.status]}"><i></i>${esc(a.status)}</span></h3><p>${esc(a.desc)}</p></div><div><p class="bw">Built with</p><div class="tags">${a.stack.map(t=>`<span>${esc(t)}</span>`).join('')}</div><p class="now"><b>Where it is now</b>${esc(a.now)}</p>${a.links.length?`<div class="acts">${a.links.map(([t,u],n)=>`<a class="btn${n?' ghost':''}" href="${esc(u)}">${esc(t)} &#8599;</a>`).join('')}</div>`:`<a class="btn ghost" href="https://www.youtube.com/@AblationLab">Follow progress</a>`}</div>${a.note?`<p class="dlnote"><b>${esc(a.note[0])}</b> ${esc(a.note[1])}</p>`:''}${a.shots?`<div class="shots">${a.shots.map(([u,c,w,h],n)=>`<button class="shot" type="button" data-n="${n}"><img src="${u}" alt="${esc(c)}" width="${w}" height="${h}" loading="lazy"><span>${esc(c.split(':')[0])}</span></button>`).join('')}<p class="shotnote">${a.soon?`<b>These show version ${esc(a.soon)}, which is coming soon.</b> The version you can download today looks different. `:''}Click a screenshot to enlarge it. ${a.id==='lab3d'?'The graphics cards are fan-made concepts.':'The names and messages are made-up examples.'}</p></div>`:''}`;
+  const now=`<p class="now"><b>Where it is now</b>${esc(a.now)}</p>`,built=`<div><p class="bw">Built with</p><div class="tags">${a.stack.map(t=>`<span>${esc(t)}</span>`).join('')}</div></div>`;
+  detail.className='detail'+(a.shots?'':' noshots');
+  // The panel shows the first SHOWN pictures; the rest are reached with the arrows once one is open.
+  detail.innerHTML=`<div class="dtop"><h3 class="dh">${esc(a.name)} <span class="pill" style="--s:${ST[a.status]}"><i></i>${esc(a.status)}</span></h3><div class="acts">${a.links.length?a.links.map(([t,u],n)=>`<a class="btn${n?' ghost':''}" href="${esc(u)}">${esc(t)} &#8599;</a>`).join(''):`<a class="btn ghost" href="https://www.youtube.com/@AblationLab">Follow progress</a>`}</div></div><div class="dtext"><p>${esc(a.desc)}</p>${a.shots?now+built:''}</div>${a.shots?`<div class="shots">${a.shots.slice(0,SHOWN).map(([u,c,w,h],n)=>`<button class="shot" type="button" data-n="${n}" style="--r:${(h/w*100).toFixed(1)}"><img src="${u}" alt="${esc(c)}" width="${w}" height="${h}" loading="lazy">${n?`<span>${esc(c.split(':')[0])}</span>`:''}</button>`).join('')}<p class="shotnote">${a.soon?`<b>These show version ${esc(a.soon)}, which is coming soon.</b> Today’s download looks different. `:''}Click one to enlarge it${a.shots.length>SHOWN?` and see all ${a.shots.length}`:''}. ${a.id==='lab3d'?'The graphics cards are fan-made concepts.':'Names and messages are made up.'}</p></div>`:`<div class="dside">${now+built}</div>`}${a.note?`<details class="dlnote"><summary>${esc(a.note[0])}</summary><p>${esc(a.note[1])}</p></details>`:''}`;
   document.getElementById('live').textContent=`${a.name}, ${a.status}`;
 }
 function go(i){act=(i+N)%N;layout();show()}
