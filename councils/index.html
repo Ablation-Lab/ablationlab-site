@@ -1,0 +1,177 @@
+<!DOCTYPE html>
+<html lang="en-GB">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>AI review councils overview | Ablation Lab</title>
+<meta name="description" content="Where Ablation Lab's research on councils of AI reviewers stands: how six AI judges rated the same nine bugs, how well an appeal catches a judge's mistakes and what comes next.">
+<meta name="theme-color" content="#0B0D10">
+<link rel="canonical" href="https://ablationlab.org/councils/">
+<link rel="icon" href="/favicon.ico" sizes="32x32">
+<link rel="icon" href="/assets/logo.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="/assets/apple-touch-icon.png">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Ablation Lab">
+<meta property="og:title" content="AI review councils overview">
+<meta property="og:description" content="Where Ablation Lab's research on councils of AI reviewers stands: how six AI judges rated the same nine bugs, how well an appeal catches a judge's mistakes and what comes next.">
+<meta property="og:url" content="https://ablationlab.org/councils/">
+<meta property="og:image" content="https://ablationlab.org/assets/og-image.png">
+<meta property="og:locale" content="en_GB">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="preload" href="/assets/fonts/inter-latin.woff2" as="font" type="font/woff2" crossorigin>
+<style>
+@font-face{font-family:"Inter";font-style:normal;font-weight:400 700;font-display:swap;src:url("/assets/fonts/inter-latin.woff2") format("woff2")}
+@font-face{font-family:"JetBrains Mono";font-style:normal;font-weight:400 500;font-display:swap;src:url("/assets/fonts/jetbrains-mono-latin-400.woff2") format("woff2")}
+</style>
+<style>
+/* Ablation Lab look: near-black bench, amber for what matters, cyan for what it is compared with. Dark in every theme, as on ablationlab.org. No scripts. */
+:root{--bg:#0B0D10;--panel:#12151A;--line:#2A2F36;--edge:#646B75;--text:#E6E8EB;--muted:#9AA0A9;--amber:#F2A541;--cyan:#5BBFD6;--on:#0B0D10}
+*{box-sizing:border-box;min-width:0}html{scroll-padding-top:24px;background:var(--bg)}
+body{margin:0;color-scheme:dark;background:var(--bg);color:var(--text);font:400 17px/1.6 Inter,system-ui,-apple-system,"Segoe UI",sans-serif;overflow-x:clip}
+.band{padding-block:clamp(44px,6vw,88px);padding-inline:max(5vw,16px)}.in{max-width:1160px;margin-inline:auto}
+h1,h2,h3{font-weight:600;letter-spacing:-.012em;line-height:1.12;margin:0;text-wrap:balance}h2{font-size:clamp(27px,3.8vw,38px);max-width:24ch}h3{font-size:20px;line-height:1.3}
+p{margin:14px 0 0;max-width:66ch}a{color:var(--amber);text-underline-offset:3px}.mute{color:var(--muted);font-size:15px}
+:focus-visible{outline:2px solid var(--cyan);outline-offset:3px;border-radius:2px}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+
+<style>
+.top{display:flex;flex-wrap:wrap;align-items:center;gap:4px 28px;padding:14px max(5vw,16px);max-width:calc(1160px + 10vw);margin:auto}
+.logo{display:flex;align-items:center;gap:10px;margin-right:auto;font-weight:600;color:var(--text);text-decoration:none}.logo svg{width:44px;height:44px;border-radius:6px}
+.top nav{display:flex;flex-wrap:wrap;gap:0 24px}.top nav a{color:var(--text);text-decoration:none;font-size:15px;font-weight:500;line-height:44px}.top nav a:hover{text-decoration:underline}
+.hero{padding-top:clamp(20px,3vw,40px)}.hero .in{display:grid;gap:36px 64px;align-items:center}
+h1{font-size:clamp(33px,4.7vw,52px);line-height:1.06}.lead{font-size:clamp(17px,1.8vw,19px);margin-top:20px}
+.chart{background:var(--panel);border:1px solid var(--line);border-radius:8px;padding:clamp(16px,2.4vw,28px)}
+.chart>h2{font-size:17px;letter-spacing:0;line-height:1.4;max-width:none}
+.heads,.r{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.35fr);gap:4px 14px;align-items:center}
+.heads{margin-top:14px;font-size:14px;color:var(--muted);align-items:end}.heads div,.cells{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:4px;text-align:center;line-height:1.25}
+.r{padding:7px 0;border-top:1px solid var(--line)}.r b{font-weight:500;font-size:15px;line-height:1.3}
+.cells span{display:flex;flex-wrap:wrap;gap:4px;justify-content:center;align-content:center;min-height:32px;max-width:52px;width:100%;margin:auto}
+.cells i{width:13px;height:13px;border-radius:50%;background:var(--cyan)}.s i{background:var(--amber)}
+.grp{margin:18px 0 6px;font-weight:600;font-size:15px}.grp.s{color:var(--amber)}.grp.a{color:var(--cyan)}
+@media(min-width:980px){.hero .in{grid-template-columns:minmax(0,1fr) minmax(0,1.12fr)}}
+@media(max-width:560px){.heads b,.heads>span{display:none}.heads,.r{grid-template-columns:minmax(0,1fr)}.cells span{min-height:20px;max-width:none}.cells i{width:9px;height:9px}.cells span{gap:3px}}
+</style>
+<header class="top"><a class="logo" href="/"><svg viewBox="0 0 512 512" aria-hidden="true">  <rect width="512" height="512" fill="#0B0D10"/>    <line x1="152" y1="238" x2="360" y2="238" stroke="#E6E8EB" stroke-width="3" opacity="0.28" stroke-linecap="round"/>  <g transform="translate(-5 0)"><line x1="198" y1="276" x2="180" y2="326" stroke="#F2A541" stroke-width="5" stroke-linecap="round" opacity="0.55"/><line x1="198" y1="276" x2="234" y2="326" stroke="#F2A541" stroke-width="5" stroke-linecap="round" opacity="0.55"/><line x1="256" y1="276" x2="234" y2="326" stroke="#F2A541" stroke-width="5" stroke-linecap="round" opacity="0.55"/><line x1="256" y1="276" x2="276.7" y2="308.3" stroke="#F2A541" stroke-width="3" stroke-linecap="round" opacity="0.3" stroke-dasharray="2 8"/><line x1="314" y1="276" x2="297.7" y2="307.4" stroke="#F2A541" stroke-width="3" stroke-linecap="round" opacity="0.3" stroke-dasharray="2 8"/><line x1="314" y1="276" x2="342" y2="326" stroke="#F2A541" stroke-width="5" stroke-linecap="round" opacity="0.55"/><line x1="180" y1="326" x2="198" y2="374" stroke="#F2A541" stroke-width="5" stroke-linecap="round" opacity="0.55"/><line x1="234" y1="326" x2="198" y2="374" stroke="#F2A541" stroke-width="5" stroke-linecap="round" opacity="0.55"/><line x1="234" y1="326" x2="256" y2="374" stroke="#F2A541" stroke-width="5" stroke-linecap="round" opacity="0.55"/><line x1="256" y1="374" x2="276.4" y2="343.5" stroke="#F2A541" stroke-width="3" stroke-linecap="round" opacity="0.3" stroke-dasharray="2 8"/><line x1="314" y1="374" x2="298.0" y2="344.5" stroke="#F2A541" stroke-width="3" stroke-linecap="round" opacity="0.3" stroke-dasharray="2 8"/><line x1="342" y1="326" x2="314" y2="374" stroke="#F2A541" stroke-width="5" stroke-linecap="round" opacity="0.55"/><circle cx="198" cy="276" r="14" fill="#F2A541"/><circle cx="256" cy="276" r="14" fill="#F2A541"/><circle cx="314" cy="276" r="14" fill="#F2A541"/><circle cx="180" cy="326" r="14" fill="#F2A541"/><circle cx="234" cy="326" r="14" fill="#F2A541"/><circle cx="288" cy="326" r="14" fill="none" stroke="#F2A541" stroke-width="4" opacity="0.85" stroke-dasharray="6 5"/><circle cx="342" cy="326" r="14" fill="#F2A541"/><circle cx="198" cy="374" r="14" fill="#F2A541"/><circle cx="256" cy="374" r="14" fill="#F2A541"/><circle cx="314" cy="374" r="14" fill="#F2A541"/></g>  <line x1="142" y1="150" x2="176" y2="150" stroke="#E6E8EB" stroke-width="6" stroke-linecap="round" opacity="0.7"/><line x1="142" y1="182" x2="164" y2="182" stroke="#E6E8EB" stroke-width="6" stroke-linecap="round" opacity="0.7"/><line x1="142" y1="214" x2="176" y2="214" stroke="#E6E8EB" stroke-width="6" stroke-linecap="round" opacity="0.7"/>  <path d="M 116 100 Q 138 102 142 122 L 142 372 Q 142 404 174 404 L 338 404 Q 370 404 370 372 L 370 122 Q 370 106 386 102" fill="none" stroke="#E6E8EB" stroke-width="13" stroke-linecap="round" stroke-linejoin="round"/></svg>Ablation Lab</a>
+<nav aria-label="On this page"><a href="#how">How it works</a><a href="#found">Findings</a><a href="#limits">Limits</a><a href="#next">What's next</a><a href="#tools">Tools</a></nav></header>
+<main>
+<section class="band hero"><div class="in">
+<div><h1>AI review councils found every bug, then split on how serious they were</h1>
+<p class="lead">I'm testing whether a small council of AI reviewers can beat one working alone. The formal runs haven't started, so that question is still open. Here's what the early pilots show.</p>
+<p class="mute">Six council runs in November 2026, on a 30-line code sample with nine planted bugs.</p></div>
+<div class="chart"><h2>How six AI judges rated the same nine bugs</h2>
+<div class="heads"><span>One dot per judge</span><div><span>Thrown out</span><span>Low</span><span>Medium</span><span>High</span></div></div>
+<div role="table" aria-label="Severity ratings by bug"><p class="grp s">Judges split on four</p><div class="r s" role="row"><b role="rowheader">File path taken from user input</b><div class="cells" role="cell" aria-label="1 thrown out, 1 medium, 4 high"><span><i></i></span><span></span><span><i></i></span><span><i></i><i></i><i></i><i></i></span></div></div><div class="r s" role="row"><b role="rowheader">Wrong number on a duplicate</b><div class="cells" role="cell" aria-label="2 low, 4 medium"><span></span><span><i></i><i></i></span><span><i></i><i></i><i></i><i></i></span><span></span></div></div><div class="r s" role="row"><b role="rowheader">Empty web address</b><div class="cells" role="cell" aria-label="3 medium, 3 high"><span></span><span></span><span><i></i><i></i><i></i></span><span><i></i><i></i><i></i></span></div></div><div class="r s" role="row"><b role="rowheader">Empty file read as one entry</b><div class="cells" role="cell" aria-label="5 low, 1 medium"><span></span><span><i></i><i></i><i></i><i></i><i></i></span><span><i></i></span><span></span></div></div><p class="grp a">Judges agreed on five</p><div class="r a" role="row"><b role="rowheader">Accented letters dropped</b><div class="cells" role="cell" aria-label="6 high"><span></span><span></span><span></span><span><i></i><i></i><i></i><i></i><i></i><i></i></span></div></div><div class="r a" role="row"><b role="rowheader">Crash on a missing file</b><div class="cells" role="cell" aria-label="6 high"><span></span><span></span><span></span><span><i></i><i></i><i></i><i></i><i></i><i></i></span></div></div><div class="r a" role="row"><b role="rowheader">Only one end trimmed</b><div class="cells" role="cell" aria-label="6 medium"><span></span><span></span><span><i></i><i></i><i></i><i></i><i></i><i></i></span><span></span></div></div><div class="r a" role="row"><b role="rowheader">Hyphen left after shortening</b><div class="cells" role="cell" aria-label="6 medium"><span></span><span></span><span><i></i><i></i><i></i><i></i><i></i><i></i></span><span></span></div></div><div class="r a" role="row"><b role="rowheader">Unsafe save</b><div class="cells" role="cell" aria-label="6 low"><span></span><span><i></i><i></i><i></i><i></i><i></i><i></i></span><span></span><span></span></div></div></div></div>
+</div></section>
+
+<style>
+.steps4{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:36px 32px;margin-top:44px;padding:0;list-style:none}
+.steps4 svg{display:block;width:100%;height:92px;stroke:var(--text);fill:none;stroke-width:2.5;stroke-linecap:round;stroke-linejoin:round}.steps4 .hot svg{stroke:var(--amber)}
+.steps4 li{border-top:1px solid var(--edge);padding-top:24px}.steps4 h3{margin-top:20px}.steps4 p{margin-top:6px;font-size:16px}
+.alt{background:var(--panel);border-block:1px solid var(--line)}
+@media(max-width:860px){.steps4{grid-template-columns:repeat(2,minmax(0,1fr))}}@media(max-width:480px){.steps4{grid-template-columns:minmax(0,1fr)}.steps4 svg{height:76px}}
+</style>
+<section class="band alt" id="how"><div class="in">
+<h2>A council works like a small court</h2>
+<p>Everyone reads the same code, but nobody sees more than their role needs. The aim is to keep one confident voice from steering the rest.</p>
+<ol class="steps4">
+<li><svg viewBox="0 0 150 92" preserveAspectRatio="xMinYMid meet"><g><circle cx="24" cy="34" r="17"/><path d="M36 47l14 17"/></g><g><circle cx="70" cy="34" r="17"/><path d="M82 47l14 17"/></g><g><circle cx="116" cy="34" r="17"/><path d="M128 47l14 17"/></g></svg><h3>Reviewers look alone</h3><p>Several AI reviewers read the material separately. They don't see each other's reports, and nobody tells them what to expect.</p></li>
+<li><svg viewBox="0 0 150 92" preserveAspectRatio="xMinYMid meet"><g transform="rotate(-32 52 40)"><rect x="32" y="22" width="40" height="26" rx="3"/><path d="M28 18v34M76 18v34M76 35h50"/></g><path d="M8 84h62"/></svg><h3>A judge rules</h3><p>The judge checks each finding, sets how serious it is and throws out what doesn't hold up. It's never told which model found what.</p></li>
+<li class="hot"><svg viewBox="0 0 150 92" preserveAspectRatio="xMinYMid meet"><path d="M58 10v72M36 84h44M16 24h84M16 24L4 56M16 24l12 32M100 24L88 56M100 24l12 32"/><path d="M2 56h28a14 14 0 0 1-28 0zM86 56h28a14 14 0 0 1-28 0z"/></svg><h3>An appeal checks the judge</h3><p>A fresh agent re-checks what the judge threw out or re-rated. It never sees the reviewers' reports.</p></li>
+<li><svg viewBox="0 0 150 92" preserveAspectRatio="xMinYMid meet"><circle cx="36" cy="26" r="17"/><path d="M4 84c0-22 14-32 32-32s32 10 32 32z"/></svg><h3>A person decides</h3><p>Where the judge and the appeal disagree, a person sees both views and makes the call.</p></li>
+</ol></div></section>
+
+<style>
+.types{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:40px 48px;margin-top:40px}
+.types p{font-size:16px;margin-top:8px}.pile{margin-top:18px;border-top:1px solid var(--line)}
+.pile div{display:grid;grid-template-columns:118px minmax(0,1fr);gap:12px;align-items:center;min-height:46px;border-bottom:1px solid var(--line);font-size:15px}
+.pile span{display:flex;gap:6px}.pile i{width:20px;height:20px;border-radius:50%}.t{background:var(--cyan)}.f{border:2px dashed var(--edge)}
+.key{display:flex;flex-wrap:wrap;gap:8px 24px;margin-top:24px;font-size:15px;color:var(--muted)}.key span{display:flex;gap:8px;align-items:center}.key i{width:16px;height:16px;border-radius:50%}
+@media(max-width:860px){.types{grid-template-columns:minmax(0,1fr)}}
+</style>
+<section class="band" id="found"><div class="in">
+<h2>How findings are combined decides what survives</h2>
+<p>A judge is only one way to run a council. In this made-up example, the reviewers raise four real problems and two false alarms. It shows the mechanics and isn't a result.</p>
+<div class="key"><span><i class="t"></i>Real problem</span><span><i class="f"></i>False alarm</span></div>
+<div class="types">
+<div><h3>Judged, with an appeal</h3><p>Every finding is checked. The judge wrongly throws one out, and the appeal sends it to a person.</p><div class="pile"><div>Kept<span><i class="t"></i><i class="t"></i><i class="t"></i></span></div><div>To a person<span><i class="t"></i></span></div><div>Thrown out<span><i class="f"></i><i class="f"></i></span></div></div></div>
+<div><h3>Pooled</h3><p>Every finding is kept. Nothing gets lost, but nothing gets checked, so the reader has to sort it.</p><div class="pile"><div>Kept<span><i class="t"></i><i class="t"></i><i class="t"></i><i class="t"></i><i class="f"></i><i class="f"></i></span></div></div></div>
+<div><h3>Majority vote</h3><p>Only findings most reviewers raised are kept, so a problem just one of them spotted drops to a side list.</p><div class="pile"><div>Kept<span><i class="t"></i><i class="t"></i><i class="f"></i></span></div><div>Side list<span><i class="t"></i><i class="t"></i><i class="f"></i></span></div></div></div>
+</div></div></section>
+
+<style>
+.models{display:grid;gap:30px;margin-top:40px}.m{display:grid;grid-template-columns:110px minmax(0,1fr);gap:4px 24px;align-items:center}.m h3{grid-row:1/3}
+.b{display:grid;grid-template-columns:170px minmax(0,1fr) 84px;gap:16px;align-items:center;font-size:15px}.b em{font-style:normal;font-weight:600;text-align:right;font-variant-numeric:tabular-nums;font-size:17px;white-space:nowrap}
+.t2{height:24px;border-radius:4px;background:#1B1F25}.t2 u{display:block;height:100%;border-radius:4px;background:var(--cyan)}.hot .t2 u{background:var(--amber)}
+.under{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:0 56px;margin-top:32px}.under p{margin-top:0}
+@media(max-width:760px){.m{grid-template-columns:minmax(0,1fr);gap:8px}.m h3{grid-row:auto}.b{grid-template-columns:minmax(0,1fr) auto;gap:4px 12px}.b .t2{grid-column:1/-1;grid-row:2}.under{grid-template-columns:minmax(0,1fr);gap:14px}}
+</style>
+<section class="band alt"><div class="in">
+<h2>The appeal rescues real bugs, but bad ratings slip past</h2>
+<p>I gave the appeal ready-made rulings, some right and some wrong, in 72 trials. It caught nearly every real bug the judge had thrown out. Spotting a wrong severity was harder, and there the choice of model mattered.</p>
+<div class="models"><div class="m"><h3>Opus</h3><div class="b"><span>Real bugs rescued</span><div class="t2"><u style="width:100.0%"></u></div><em>54 of 54</em></div><div class="b hot"><span>Wrong ratings caught</span><div class="t2"><u style="width:100.0%"></u></div><em>36 of 36</em></div></div><div class="m"><h3>Haiku</h3><div class="b"><span>Real bugs rescued</span><div class="t2"><u style="width:98.1%"></u></div><em>53 of 54</em></div><div class="b hot"><span>Wrong ratings caught</span><div class="t2"><u style="width:86.1%"></u></div><em>31 of 36</em></div></div><div class="m"><h3>Sonnet</h3><div class="b"><span>Real bugs rescued</span><div class="t2"><u style="width:100.0%"></u></div><em>54 of 54</em></div><div class="b hot"><span>Wrong ratings caught</span><div class="t2"><u style="width:69.4%"></u></div><em>25 of 36</em></div></div></div>
+<div class="under"><p>For rescuing bugs, a small model may be enough. For severity, Opus caught every wrong rating, while Sonnet at low effort caught only 9 of 18.</p>
+<p class="mute">All are the 5.5 versions. The ratings use a revised answer key that accepts a lower severity for one contested bug. With the original key, the scores are 37, 32 and 25 of 42. <a href="https://github.com/Ablation-Lab/council-dial#choosing-models-per-seat">Method and caveats</a></p></div>
+</div></section>
+
+<style>
+.finds{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:52px 64px;margin-top:44px}.big{font-size:clamp(48px,7vw,76px);font-weight:600;line-height:1;letter-spacing:-.03em;font-variant-numeric:tabular-nums;margin:0 0 16px}.finds p:last-child{margin-top:8px}
+@media(max-width:700px){.finds{grid-template-columns:minmax(0,1fr)}}
+</style>
+<section class="band"><div class="in">
+<h2>Four things that quietly skew a council</h2>
+<div class="finds">
+<div><p class="big">22 of 27</p><h3>Judges followed the highest reviewer</h3><p>In three stress tests, judges kept the highest reviewer's severity 22 times, cut it five times and never raised it. Their instructions gave them no way to. Judges can now raise a rating, and the appeal checks every change.</p></div>
+<div><p class="big">2 of 13</p><h3>Agents rarely mention stray context</h3><p>All 13 agents in three councils had been handed instructions from an unrelated connector. Only two said so. Switching connectors off before a run keeps their instructions out.</p></div>
+<div><p class="big">26 or 21</p><h3>The same setup gives different answers</h3><p>Two identical councils ran about 15 minutes apart. One raised 26 findings and threw out three. The other raised 21 and threw out none. A smaller gap than that between two setups says nothing.</p></div>
+<div><p class="big">3 of 3</p><h3>Changing the model changes the effort</h3><p>In Claude Code, all three other models I measured ran at their own default effort, not the session's. Unless effort is set for every agent, a model comparison is also an effort comparison.</p></div>
+</div></div></section>
+
+<style>
+.open{background:var(--amber);color:var(--on)}.open .in{display:grid;grid-template-columns:minmax(0,1.3fr) minmax(0,1fr);gap:20px 64px;align-items:end}.open h2{font-size:clamp(32px,5vw,54px);max-width:16ch}.open p{margin:0;font-size:18px;font-weight:500}
+.lim{columns:2;column-gap:64px;margin:36px 0 0;padding:0;list-style:none}.lim li{break-inside:avoid;padding:16px 0;border-top:1px solid var(--line)}.lim b{display:block;font-weight:600}
+@media(max-width:760px){.open .in{grid-template-columns:minmax(0,1fr)}.lim{columns:1}}
+</style>
+<section class="band open"><div class="in"><h2>Does a council beat one reviewer at the same cost?</h2><p>Nobody can say from these pilots, because none of them made that comparison. That's what the formal runs are for.</p></div></section>
+<section class="band" id="limits"><div class="in">
+<h2>What these pilots can't show</h2>
+<ul class="lim">
+<li><b>The material was easy</b>The sample is 30 lines of code and a seven-line README, so finding all nine bugs is no great feat.</li>
+<li><b>The setups were mixed</b>The six councils used different models and tool versions, so they can't rank one above another.</li>
+<li><b>One ruling needs context</b>The bug that was thrown out came from a run on an older copy of the sample, where that was defensible.</li>
+<li><b>Claude was on every side</b>Claude wrote the appeal test's material, rulings, answer key and scoring, and every appeal was a Claude model.</li>
+<li><b>One score is contested</b>The revised answer key rests on two AI chat models' ratings of a single bug.</li>
+<li><b>The mistakes were checkable</b>Every wrong ruling could be disproved by reading the material. Harder cases are untested.</li>
+</ul></div></section>
+
+<style>
+.road{list-style:none;margin:40px 0 0;padding:0;display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:14px}.road li{border-top:6px solid var(--line);padding-top:14px;font-size:15px;line-height:1.5;color:var(--muted)}.road b{display:block;color:var(--text);font-weight:600;font-size:17px;line-height:1.3;margin-bottom:6px}.road .did{border-color:var(--text)}.road .now{border-color:var(--amber);color:var(--text)}
+@media(max-width:900px){.road{grid-template-columns:minmax(0,1fr);gap:0}.road li{border-top:0;border-left:6px solid var(--line);padding:0 0 22px 18px}}
+.tl{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:28px 48px;margin-top:32px}.tl a{display:inline-block;font-weight:600;font-size:19px;padding-block:8px}.tl p{margin-top:0;font-size:16px}
+footer{border-top:1px solid var(--line);padding:28px max(5vw,16px) 40px;font-size:15px;color:var(--muted)}footer .in{display:flex;flex-wrap:wrap;gap:8px 32px;justify-content:space-between}footer p{margin:0}footer code{font:13px/1.6 "JetBrains Mono",ui-monospace,Consolas,monospace}
+@media(max-width:760px){.tl{grid-template-columns:minmax(0,1fr)}}
+</style>
+<section class="band alt" id="next"><div class="in">
+<h2>The pilots are done and the plan is in its final checks</h2>
+<p>The detailed plan, data and notes stay private until the paper. The second question is whether a council's design can evolve and still hold up on work it hasn't seen.</p>
+<ol class="road">
+<li class="did"><b>Pilots</b>Done. Small and informal.</li>
+<li class="now"><b>Final checks</b>Where it is now. The main design decisions are made.</li>
+<li><b>Plan locked</b>Time-stamped with an independent registry. Later changes are recorded.</li>
+<li><b>Formal runs</b>Councils against one reviewer, on real bugs from public code.</li>
+<li><b>Evolution</b>The best council evolves, then faces bugs it has never seen.</li>
+<li><b>Paper</b>Plan, method and results all made public.</li>
+</ol></div></section>
+<section class="band" id="tools"><div class="in">
+<h2>Run a council on your own work</h2>
+<div class="tl">
+<div><a href="https://github.com/Ablation-Lab/council-dial-lite">Council Dial Lite</a><p>Runs a review council in Claude Code, with no script to install.</p></div>
+<div><a href="https://github.com/Ablation-Lab/council-dial">Council Dial</a><p>The full edition, with a checked log for comparing council types.</p></div>
+<div><a href="https://github.com/Ablation-Lab/council-dial/blob/main/results/20261108-lite-runs.md">The run records</a><p>Every ruling behind the chart at the top of this page.</p></div>
+</div></div></section>
+</main>
+<footer><div class="in"><p>Research by George, Ablation Lab. Made with Claude. Independent and not affiliated with Anthropic.<br><a href="/">ablationlab.org</a> and <a href="https://www.youtube.com/@AblationLab">YouTube</a></p><code>v2.0.0 · 29 December 2026</code></div></footer>
+</body>
+</html>
